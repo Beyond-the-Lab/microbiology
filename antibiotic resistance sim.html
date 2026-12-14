@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antibiotic Resistance: Selection Under Pressure | MIC 201</title>
+<meta name="claude:search" content="An undergraduate microbiology lesson with an interactive population model of antibiotic resistance. Students set antibiotic exposure, fitness cost, and mutation, run controlled trials, compare graphs and data tables, and write an evidence-based explanation. Styled like a university laboratory simulation dashboard on a light background.">
+<meta name="description" content="An inquiry-based undergraduate microbiology lesson and population model of antibiotic resistance, selection pressure, and the fitness cost of resistance.">
+<style>
+:root{
+  --navy:#1e3a5f; --navy-dark:#142a46; --navy-tint:#e8eef6;
+  --teal:#0f766e; --teal-tint:#e6f4f2;
+  --rust:#9a3f12;
+  --slate:#475569;
+  --bg:#f4f6f9; --surface:#ffffff; --border:#cfd7e2; --border-strong:#8a97a8;
+  --text:#1a2330; --muted:#465263;
+  --warn-bg:#fff5e0; --warn-border:#a35c00; --warn-text:#5c3300;
+  --ok-bg:#eaf6ee; --ok-border:#1f7a3f; --ok-text:#14532d;
+  --focus:#1d4ed8;
+  --radius:6px;
+  --font:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+@media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth} }
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after{transition:none!important;animation:none!important} }
+html{font-size:100%;scroll-padding-top:3.5rem}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55;font-size:1rem}
+a{color:var(--navy);text-underline-offset:2px}
+a:hover{color:var(--navy-dark)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:2px}
+.skip-link{position:absolute;left:.5rem;top:-3rem;background:var(--navy);color:#fff;padding:.5rem .9rem;border-radius:var(--radius);z-index:100;text-decoration:none}
+.skip-link:focus{top:.5rem;color:#fff}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Header and navigation */
+.site-header{background:var(--surface);border-bottom:1px solid var(--border)}
+.site-header .wrap{padding-top:1.25rem;padding-bottom:1rem}
+.eyebrow{margin:0;color:var(--teal);font-weight:600;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
+h1{margin:.2rem 0 .3rem;font-size:clamp(1.55rem,3.2vw,2.1rem);line-height:1.2;color:var(--navy-dark)}
+.meta{margin:0;color:var(--muted);font-size:.95rem}
+.wrap{max-width:1240px;margin:0 auto;padding-left:1.25rem;padding-right:1.25rem}
+.section-nav{position:sticky;top:0;z-index:50;background:var(--navy);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.section-nav ol{list-style:none;margin:0 auto;padding:0 1.25rem;max-width:1240px;display:flex;flex-wrap:wrap;gap:.25rem}
+.section-nav a{display:block;color:#fff;text-decoration:none;padding:.6rem .75rem;font-size:.92rem;font-weight:500;border-bottom:3px solid transparent}
+.section-nav a:hover{background:var(--navy-dark)}
+.section-nav a[aria-current="true"]{border-bottom-color:#7dd3c8}
+.section-nav a:focus-visible{outline-color:#fff;outline-offset:-3px}
+
+main{padding:1.5rem 0 3rem}
+section.lesson-section{scroll-margin-top:3.5rem;margin-bottom:2rem}
+section.lesson-section > .wrap > h2{font-size:1.5rem;color:var(--navy-dark);margin:0 0 .25rem;padding-top:.5rem;border-top:3px solid var(--navy)}
+.section-num{color:var(--teal);font-weight:600;margin-right:.35rem}
+h3{font-size:1.15rem;color:var(--navy-dark);margin:1.4rem 0 .5rem}
+h4{font-size:1rem;margin:1rem 0 .35rem;color:var(--navy-dark)}
+[id]{scroll-margin-top:3.75rem}
+p{margin:.5rem 0 .8rem}
+.lead{font-size:1.05rem;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.15rem}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+@media (max-width:860px){.grid-2{grid-template-columns:1fr}}
+ul.tight,ol.tight{margin:.3rem 0 .8rem;padding-left:1.3rem}
+ul.tight li,ol.tight li{margin:.2rem 0}
+.sequence{counter-reset:step;list-style:none;padding:0;margin:.4rem 0}
+.sequence li{display:flex;gap:.6rem;align-items:baseline;padding:.3rem 0;border-bottom:1px solid #e4e9f0}
+.sequence li:last-child{border-bottom:0}
+.sequence .time{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.9rem}
+.sequence .n{font-weight:700;color:var(--teal);min-width:1.2rem}
+details{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);margin:.75rem 0}
+details > summary{cursor:pointer;padding:.65rem .9rem;font-weight:600;color:var(--navy-dark);list-style-position:inside}
+details[open] > summary{border-bottom:1px solid var(--border)}
+details > .details-body{padding:.75rem 1rem}
+details.support > summary{font-weight:500}
+details.support > summary::after{content:" (optional support)";color:var(--muted);font-weight:400;font-size:.9rem}
+dl.glossary{margin:0;display:grid;grid-template-columns:minmax(10rem,14rem) 1fr;gap:.35rem 1rem}
+dl.glossary dt{font-weight:600}
+dl.glossary dd{margin:0}
+@media (max-width:640px){dl.glossary{grid-template-columns:1fr} dl.glossary dd{margin-bottom:.5rem}}
+.equation{font-family:var(--mono);background:#f3f5f8;border:1px solid #dde3ea;border-radius:4px;padding:.6rem .8rem;overflow-x:auto;white-space:pre;font-size:.9rem;line-height:1.6}
+.note{font-size:.92rem;color:var(--muted)}
+.callout{border-left:4px solid var(--teal);background:var(--teal-tint);padding:.6rem .9rem;border-radius:0 var(--radius) var(--radius) 0;margin:.75rem 0}
+.callout.warn{border-left-color:var(--warn-border);background:var(--warn-bg);color:var(--warn-text)}
+.callout.ok{border-left-color:var(--ok-border);background:var(--ok-bg);color:var(--ok-text)}
+.callout strong:first-child{margin-right:.25rem}
+
+/* Simulation dashboard */
+.dashboard{display:grid;grid-template-columns:330px minmax(0,1fr);gap:1.25rem;align-items:start}
+@media (max-width:980px){.dashboard{grid-template-columns:minmax(0,1fr)}}
+.dashboard > *{min-width:0}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+.panel > .panel-head{padding:.7rem 1rem;border-bottom:1px solid var(--border);background:#f8fafc;border-radius:var(--radius) var(--radius) 0 0}
+.panel > .panel-head h3{margin:0;font-size:1.05rem}
+.panel > .panel-body{padding:.9rem 1rem}
+fieldset{border:0;margin:0 0 1rem;padding:0;min-width:0}
+legend{font-weight:600;padding:0;margin-bottom:.35rem;color:var(--navy-dark)}
+.field{margin:0 0 1rem}
+.field > label,.label{display:block;font-weight:600;margin-bottom:.3rem;color:var(--navy-dark)}
+.hint{display:block;font-size:.86rem;color:var(--muted);margin-top:.25rem;line-height:1.4}
+.choice{display:flex;align-items:flex-start;gap:.5rem;padding:.22rem 0}
+.choice input{margin:.1rem 0 0;width:1.5rem;height:1.5rem;flex:none;accent-color:var(--navy)}
+.choice small{display:block;color:var(--muted);font-size:.82rem}
+.choice-row{display:flex;flex-wrap:wrap;gap:.25rem .9rem}
+input[type="number"],input[type="text"],select,textarea{font:inherit;color:var(--text);background:#fff;border:1px solid var(--border-strong);border-radius:4px;padding:.45rem .55rem;width:100%}
+input[type="number"]{max-width:10rem}
+select{width:100%;max-width:100%}
+textarea{min-height:9rem;resize:vertical;line-height:1.5}
+textarea.tall{min-height:12rem}
+input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#b91c1c;border-width:2px}
+.error{color:#b91c1c;font-size:.88rem;font-weight:600;margin:.3rem 0 0}
+.error:empty{display:none}
+.range-row{display:flex;align-items:center;gap:.75rem}
+.range-row input[type="range"]{flex:1;accent-color:var(--navy);min-height:1.6rem}
+.range-row output{font-variant-numeric:tabular-nums;font-weight:700;min-width:3rem;text-align:right}
+.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.btn-grid .span-2{grid-column:1 / -1}
+button,.btn{font:inherit;font-weight:600;border-radius:4px;border:1px solid var(--navy);background:#fff;color:var(--navy);padding:.55rem .8rem;cursor:pointer;min-height:2.6rem;line-height:1.2;text-align:center}
+button:hover{background:var(--navy-tint)}
+button.primary{background:var(--navy);color:#fff}
+button.primary:hover{background:var(--navy-dark)}
+button[aria-disabled="true"]{border-color:#9aa5b4;color:#5f6b7a;background:#eef1f5;cursor:not-allowed}
+button.link-btn{border:0;background:none;padding:0;min-height:0;color:var(--navy);text-decoration:underline;font-weight:600}
+.status{margin:.6rem 0 0;padding:.55rem .7rem;border-radius:4px;background:#f3f5f8;border:1px solid #dde3ea;font-size:.92rem;min-height:2.4rem}
+.status.warn{background:var(--warn-bg);border-color:var(--warn-border);color:var(--warn-text)}
+.status.ok{background:var(--ok-bg);border-color:var(--ok-border);color:var(--ok-text)}
+.progress-line{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem;margin:.25rem 0 0}
+.viz-panel .panel-body{padding-top:.5rem}
+.chart-head{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;align-items:center;justify-content:space-between;margin:.5rem 0 .25rem}
+.chart-head h4{margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin:0;padding:0;border:0}
+.legend label{display:flex;align-items:center;gap:.4rem;font-size:.92rem;cursor:pointer}
+.legend input{width:1.25rem;height:1.25rem;accent-color:var(--navy)}
+.legend svg{flex:none}
+.chart-box{width:100%;position:relative}
+.chart-box svg{display:block;width:100%;height:auto;max-width:100%}
+.chart-tools{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;align-items:center;font-size:.92rem}
+.inspect{margin-top:.75rem;padding:.65rem .8rem;background:#f8fafc;border:1px solid var(--border);border-radius:4px}
+.inspect label{font-weight:600}
+.inspect input[type="range"]{width:100%;accent-color:var(--navy)}
+.readout{font-variant-numeric:tabular-nums;font-size:.92rem;margin:.35rem 0 0}
+.summary-box{background:var(--navy-tint);border:1px solid #c5d3e6;border-radius:var(--radius);padding:.75rem 1rem;margin-top:1rem}
+.summary-box h4{margin-top:0}
+.summary-box ul{margin:.25rem 0 0;padding-left:1.2rem}
+.table-scroll{max-height:22rem;overflow:auto;border:1px solid var(--border);border-radius:4px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+caption{text-align:left;font-weight:600;padding:.5rem .6rem;color:var(--navy-dark);caption-side:top}
+th,td{padding:.4rem .6rem;border-bottom:1px solid #e3e8ef;text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{position:sticky;top:0;background:#eef2f7;color:var(--navy-dark);border-bottom:2px solid var(--border-strong);z-index:1}
+tbody th{font-weight:600}
+.data-table thead th{vertical-align:bottom}
+.cmp-table{background:#fff;border:1px solid var(--border)}
+.cmp-table th[scope="rowgroup"]{background:#eef2f7;text-align:left;font-size:.85rem;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.cmp-table tr.changed th,.cmp-table tr.changed td{background:var(--warn-bg)}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:.05rem .4rem;border-radius:3px;border:1px solid var(--warn-border);color:var(--warn-text);background:#fff;margin-left:.35rem;vertical-align:middle}
+.trial-list{list-style:none;margin:.25rem 0 0;padding:0}
+.trial-list li{border:1px solid var(--border);border-radius:4px;padding:.5rem .6rem;margin:.4rem 0;font-size:.9rem;background:#fbfcfd}
+.trial-list li strong{color:var(--navy-dark)}
+.rubric th,.rubric td{text-align:left;vertical-align:top}
+.rubric td.pts,.rubric th.pts{text-align:right;white-space:nowrap}
+.response-block{margin:1.1rem 0}
+.response-block .prompt{margin:.1rem 0 .4rem}
+.checklist{list-style:none;padding:0;margin:.4rem 0}
+.checklist li{padding:.2rem 0}
+.checklist .mark{display:inline-block;min-width:5.8rem;font-weight:700}
+.checklist .yes{color:var(--ok-text)}
+.checklist .no{color:#9a1c1c}
+.action-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.refs p{padding-left:2rem;text-indent:-2rem;margin:.45rem 0}
+footer{border-top:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:.88rem;padding:1rem 0}
+.print-only{display:none}
+
+@media (max-width:760px){
+  html{scroll-padding-top:0}
+  .section-nav{position:static}
+  .section-nav ol{display:grid;grid-template-columns:1fr 1fr;padding:0 .5rem}
+  .section-nav a{font-size:.88rem;padding:.55rem .5rem}
+  section.lesson-section,[id]{scroll-margin-top:.5rem}
+}
+/* Print: only the generated report is printed */
+@media print{
+  body{background:#fff;font-size:11pt;color:#000}
+  .skip-link,.site-header,.section-nav,main,footer{display:none!important}
+  .print-only{display:block!important}
+  #print-report h1{font-size:18pt;margin:0 0 4pt}
+  #print-report h2{font-size:13.5pt;margin:14pt 0 5pt;border-bottom:1px solid #000;padding-bottom:2pt;break-after:avoid}
+  #print-report h3{font-size:11.5pt;margin:10pt 0 3pt;break-after:avoid}
+  #print-report table{width:100%;border-collapse:collapse;font-size:9.5pt;break-inside:auto}
+  #print-report th,#print-report td{border:1px solid #555;padding:3pt 5pt;text-align:left}
+  #print-report tr{break-inside:avoid}
+  #print-report thead th{position:static;background:#eee}
+  #print-report caption{text-align:left;font-weight:700;padding:2pt 0}
+  #print-report .resp{white-space:pre-wrap;border:1px solid #888;padding:5pt 7pt;margin:3pt 0 8pt}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="eyebrow">MIC 201: Undergraduate Microbiology</p>
+    <h1>Antibiotic Resistance: Selection Under Pressure</h1>
+    <p class="meta">Individual, asynchronous investigation · Estimated time 50–65 minutes · For second-year microbiology, biology, clinical laboratory science, and health science students</p>
+  </div>
+</header>
+
+<nav class="section-nav" aria-label="Lesson sections">
+  <ol>
+    <li><a href="#briefing">1. Scientific Briefing</a></li>
+    <li><a href="#simulation">2. Interactive Simulation</a></li>
+    <li><a href="#investigation">3. Investigation and Assessment</a></li>
+    <li><a href="#references">4. References and Accessibility</a></li>
+  </ol>
+</nav>
+
+<main id="main" tabindex="-1">
+
+<!-- ===================== SECTION 1 ===================== -->
+<section id="briefing" class="lesson-section" aria-labelledby="briefing-h">
+<div class="wrap">
+  <h2 id="briefing-h"><span class="section-num">1</span>Scientific Briefing</h2>
+
+  <div class="grid-2">
+    <div>
+      <h3>Investigation question</h3>
+      <p class="lead">Under what conditions does antibiotic resistance become more prevalent in a bacterial population, and how do antibiotic exposure and the fitness cost of resistance influence population dynamics?</p>
+
+      <h3 id="objectives-h">Learning objectives</h3>
+      <p>By the end of this lesson, you will be able to:</p>
+      <ol class="tight" aria-labelledby="objectives-h">
+        <li>Explain how genetic variation and natural selection change antibiotic resistance frequency within bacterial populations.</li>
+        <li>Predict how antibiotic exposure and the fitness cost of resistance influence susceptible and resistant populations.</li>
+        <li>Design and conduct a controlled simulation investigation that changes one independent variable while holding other parameters constant.</li>
+        <li>Interpret numerical and graphical results to evaluate changes in population size and resistance frequency.</li>
+        <li>Construct an evidence-based explanation distinguishing selection of existing resistant variants from the emergence of new resistance mutations.</li>
+        <li>Evaluate at least two limitations of a computational model when applying its findings to real bacterial infections.</li>
+      </ol>
+    </div>
+    <div>
+      <h3 id="sequence-h">Lesson sequence</h3>
+      <ol class="sequence" aria-labelledby="sequence-h">
+        <li><span class="n">1</span><span>Read this briefing</span><span class="time">8–10 min</span></li>
+        <li><span class="n">2</span><span><a href="#q-hypothesis">Record your hypothesis</a> before running the model</span><span class="time">5 min</span></li>
+        <li><span class="n">3</span><span>Run and save <strong>Trial A</strong> (baseline, no antibiotic)</span><span class="time">5–8 min</span></li>
+        <li><span class="n">4</span><span>Run and save <strong>Trial B</strong> (same settings, with antibiotic)</span><span class="time">5–8 min</span></li>
+        <li><span class="n">5</span><span>Compare trials and interpret the evidence</span><span class="time">12–15 min</span></li>
+        <li><span class="n">6</span><span>Review your scientific responses and download your work</span><span class="time">15–19 min</span></li>
+      </ol>
+      <p class="note">Nothing is timed. Your work stays on this page only until you refresh or close it, so download it before leaving (see Section 3).</p>
+    </div>
+  </div>
+
+  <h3>Resistance and selection pressure</h3>
+  <p><strong>Why it matters.</strong> Infections caused by resistant bacteria are harder to treat. In the United States, more than 2.8 million antimicrobial-resistant infections occur each year, and more than 35,000 people die as a result (CDC, 2019). The World Health Organization identifies antimicrobial resistance as a major global health threat and lists antimicrobial misuse and overuse among its main drivers (WHO, 2026).</p>
+  <p><strong>Variation comes first.</strong> Cells in a bacterial population differ genetically. Resistance mutations arise spontaneously and rarely during DNA replication, whether or not an antibiotic is present (Luria &amp; Delbrück, 1943). Antibiotics do not cause bacteria to adapt on purpose, and they do not convert susceptible cells into resistant ones.</p>
+  <p><strong>Selection.</strong> An antibiotic reduces survival of susceptible cells more than resistant cells, so resistant variants leave relatively more descendants and their <em>frequency</em> rises. Frequency is a proportion: it can rise even if the number of resistant cells stays flat or falls, provided susceptible cells decline faster.</p>
+  <p><strong>Costs.</strong> Many resistance mechanisms slow growth when no antibiotic is present, but the size of this cost varies widely and some resistance mutations show little or no cost (Andersson &amp; Hughes, 2010; Melnyk et al., 2015).</p>
+  <p><strong>The model.</strong> You will use a discrete-generation model of susceptible (S) and resistant (R) cells sharing one carrying capacity. Each generation, cells reproduce more slowly as the population approaches capacity, some cells die through normal turnover, and the antibiotic kills a much smaller fraction of R than of S. You set the reproductive cost of resistance. Optional mutation lets rare resistant offspring arise from susceptible parents. Exposure levels are abstract and do not represent clinical doses.</p>
+
+  <details class="support" id="glossary">
+    <summary>Key terms</summary>
+    <div class="details-body">
+      <dl class="glossary">
+        <dt>Susceptible (S)</dt><dd>Cells whose survival is strongly reduced by the antibiotic.</dd>
+        <dt>Resistant (R)</dt><dd>Cells carrying a heritable trait that reduces the antibiotic's effect on them.</dd>
+        <dt>Resistance frequency</dt><dd>Resistant cells as a percentage of all cells: R ÷ (S + R) × 100.</dd>
+        <dt>Absolute population size</dt><dd>The number of cells in a group, not a proportion.</dd>
+        <dt>Selection pressure</dt><dd>An environmental factor that makes survival or reproduction differ between genetic variants.</dd>
+        <dt>Fitness cost</dt><dd>A reduction in reproduction associated with resistance, most visible when no antibiotic is present.</dd>
+        <dt>Carrying capacity (K)</dt><dd>The population size the environment can sustain; growth slows as the population approaches it.</dd>
+        <dt>Mutation rate</dt><dd>The probability that a single cell division produces a resistant offspring from a susceptible parent.</dd>
+        <dt>Generation</dt><dd>One time step of the model: reproduction, normal turnover, then antibiotic-associated killing.</dd>
+        <dt>Percentage point</dt><dd>The arithmetic difference between two percentages. A change from 5% to 15% is +10 percentage points, which is a 200% relative (percent) change.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="support">
+    <summary>Expanded explanation: why frequency and absolute numbers can move in different directions</summary>
+    <div class="details-body">
+      <p>Suppose a culture contains 9,000 susceptible and 1,000 resistant cells (10% resistant). An antibiotic kills 90% of susceptible cells and 30% of resistant cells. Afterward there are 900 susceptible and 700 resistant cells. The resistant population <em>fell</em> by 300 cells, yet resistance frequency rose from 10% to 700 ÷ 1,600 = 43.75%, an increase of 33.75 percentage points.</p>
+      <p>Without an antibiotic, the reverse can happen: the resistant population can grow in absolute numbers (because the whole population is growing) while its frequency falls (because susceptible cells grow faster when resistance has a cost).</p>
+    </div>
+  </details>
+</div>
+</section>
+
+<!-- ===================== SECTION 2 ===================== -->
+<section id="simulation" class="lesson-section" aria-labelledby="simulation-h">
+<div class="wrap">
+  <h2 id="simulation-h"><span class="section-num">2</span>Interactive Simulation</h2>
+  <p>The default settings produce a complete baseline run. Change one setting at a time, select <strong>Run Simulation</strong>, and save completed runs as Trial A and Trial B. Every value shown below is calculated by the model equations described in <a href="#model-details">Model Assumptions and Limitations</a>.</p>
+
+  <div class="dashboard">
+    <!-- Controls -->
+    <div class="panel" id="controls-panel">
+      <div class="panel-head"><h3 id="controls-h">Experimental controls</h3></div>
+      <div class="panel-body">
+        <form id="controls" novalidate aria-labelledby="controls-h">
+          <fieldset>
+            <legend>Antibiotic exposure</legend>
+            <span class="hint" id="exposure-hint">Abstract educational exposure levels, not clinical doses.</span>
+            <div class="choice"><input type="radio" id="exp-none" name="exposure" value="none" checked aria-describedby="exposure-hint"><label for="exp-none">No antibiotic<small>0% of susceptible cells killed per generation</small></label></div>
+            <div class="choice"><input type="radio" id="exp-low" name="exposure" value="low" aria-describedby="exposure-hint"><label for="exp-low">Low selection pressure<small>10% of susceptible cells killed per generation</small></label></div>
+            <div class="choice"><input type="radio" id="exp-moderate" name="exposure" value="moderate" aria-describedby="exposure-hint"><label for="exp-moderate">Moderate selection pressure<small>35% of susceptible cells killed per generation</small></label></div>
+            <div class="choice"><input type="radio" id="exp-high" name="exposure" value="high" aria-describedby="exposure-hint"><label for="exp-high">High selection pressure<small>70% of susceptible cells killed per generation</small></label></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Initial resistance frequency</legend>
+            <span class="hint" id="freq-hint">Share of the starting 100,000 cells that are resistant.</span>
+            <div class="choice-row">
+              <div class="choice"><input type="radio" id="f-0" name="initialFreq" value="0" aria-describedby="freq-hint"><label for="f-0">0%</label></div>
+              <div class="choice"><input type="radio" id="f-1" name="initialFreq" value="1" aria-describedby="freq-hint"><label for="f-1">1%</label></div>
+              <div class="choice"><input type="radio" id="f-5" name="initialFreq" value="5" checked aria-describedby="freq-hint"><label for="f-5">5%</label></div>
+              <div class="choice"><input type="radio" id="f-10" name="initialFreq" value="10" aria-describedby="freq-hint"><label for="f-10">10%</label></div>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="cost">Fitness cost of resistance</label>
+            <div class="range-row">
+              <input type="range" id="cost" name="fitnessCost" min="0" max="20" step="1" value="10" aria-describedby="cost-hint" aria-valuetext="10 percent">
+              <output id="cost-out" for="cost">10%</output>
+            </div>
+            <span class="hint" id="cost-hint">Relative reproductive disadvantage of resistant cells (0–20%). A simplified parameter: real costs vary by mechanism and organism and can be reduced by compensatory mutations.</span>
+          </div>
+
+          <div class="field">
+            <label for="mutation">Mutation</label>
+            <select id="mutation" name="mutationRate" aria-describedby="mutation-hint">
+              <option value="0" selected>Off: no new resistant variants</option>
+              <option value="1e-7">On: 1 in 10 million divisions (10⁻⁷)</option>
+              <option value="1e-6">On: 1 in 1 million divisions (10⁻⁶)</option>
+              <option value="1e-5">On: 1 in 100,000 divisions (10⁻⁵)</option>
+            </select>
+            <span class="hint" id="mutation-hint">When on, each division of a susceptible cell has this small chance of producing a resistant offspring. Mutations arise during reproduction whether or not an antibiotic is present. Mutation is the only random element of the model.</span>
+          </div>
+
+          <div class="field">
+            <label for="generations">Simulation duration (generations)</label>
+            <input type="number" id="generations" name="generations" min="10" max="100" step="1" value="50" inputmode="numeric" aria-describedby="generations-hint generations-error">
+            <span class="hint" id="generations-hint">Whole number from 10 to 100.</span>
+            <p class="error" id="generations-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="seed">Random seed</label>
+            <input type="number" id="seed" name="seed" min="1" max="2147483647" step="1" value="2026" inputmode="numeric" aria-describedby="seed-hint seed-error">
+            <span class="hint" id="seed-hint">Used only when mutation is on. The same seed and settings always reproduce the same run.</span>
+            <p class="error" id="seed-error" role="alert"></p>
+          </div>
+
+          <details id="advanced">
+            <summary>Advanced: resistance protection and fixed constants</summary>
+            <div class="details-body">
+              <div class="field">
+                <label for="protection">Resistance protection under antibiotic exposure</label>
+                <select id="protection" name="protection" aria-describedby="protection-hint">
+                  <option value="50">50%: resistant cells killed at half the susceptible rate</option>
+                  <option value="75">75%: one quarter of the susceptible rate</option>
+                  <option value="90" selected>90% (default): one tenth of the susceptible rate</option>
+                  <option value="100">100%: resistant cells not killed</option>
+                </select>
+                <span class="hint" id="protection-hint">How much resistance reduces antibiotic-associated killing. Resistance is rarely absolute.</span>
+              </div>
+              <p class="note">Fixed constants: carrying capacity K = 1,000,000 cells; starting population N₀ = 100,000 cells; maximum offspring per cell per generation r = 0.8; turnover (baseline death) d = 0.2 per generation.</p>
+            </div>
+          </details>
+
+          <fieldset>
+            <legend>Display</legend>
+            <div class="choice"><input type="radio" id="speed-anim" name="speed" value="animated" checked><label for="speed-anim">Step through generations (about 2–4 seconds)</label></div>
+            <div class="choice"><input type="radio" id="speed-instant" name="speed" value="instant"><label for="speed-instant">Show complete results immediately</label></div>
+          </fieldset>
+        </form>
+
+        <div class="btn-grid" role="group" aria-label="Simulation actions">
+          <button type="button" class="primary span-2" id="btn-run">Run Simulation</button>
+          <button type="button" id="btn-pause">Pause</button>
+          <button type="button" id="btn-resume">Resume</button>
+          <button type="button" id="btn-reset" class="span-2">Reset to default settings</button>
+        </div>
+        <p class="progress-line" id="progress" aria-hidden="true">No run yet.</p>
+        <div id="status" class="status" role="status" aria-live="polite">Ready. Default settings: no antibiotic, 5% initial resistance, 10% fitness cost, mutation off, 50 generations.</div>
+
+        <h4 id="save-h">Save and compare</h4>
+        <div class="field">
+          <label for="save-slot">Save the completed run as</label>
+          <select id="save-slot">
+            <option value="A">Trial A: Baseline (no antibiotic)</option>
+            <option value="B">Trial B: Antibiotic selection</option>
+          </select>
+        </div>
+        <div class="btn-grid">
+          <button type="button" id="btn-save">Save Trial</button>
+          <button type="button" id="btn-compare">Compare Trials</button>
+          <button type="button" id="btn-prepare-b" class="span-2">Prepare Trial B from Trial A settings</button>
+        </div>
+        <div id="diff-status" class="status" aria-live="polite">Save Trial A to begin a controlled comparison.</div>
+        <ul class="trial-list" id="trial-list" aria-label="Saved trials"></ul>
+      </div>
+    </div>
+
+    <!-- Visualization and results -->
+    <div class="panel viz-panel">
+      <div class="panel-head"><h3 id="viz-h">Population visualization and quantitative results</h3></div>
+      <div class="panel-body">
+        <div class="chart-head">
+          <h4 id="pop-chart-h">Population size by generation</h4>
+          <div class="chart-tools">
+            <label><input type="checkbox" id="log-scale"> Logarithmic vertical axis</label>
+          </div>
+        </div>
+        <fieldset class="legend">
+          <legend class="visually-hidden">Show or hide population series</legend>
+          <label><input type="checkbox" id="show-S" checked><svg width="34" height="12" aria-hidden="true"><line x1="1" y1="6" x2="33" y2="6" stroke="#0f766e" stroke-width="3"/></svg>Susceptible (solid line)</label>
+          <label><input type="checkbox" id="show-R" checked><svg width="34" height="12" aria-hidden="true"><line x1="1" y1="6" x2="33" y2="6" stroke="#9a3f12" stroke-width="3" stroke-dasharray="8 4"/></svg>Resistant (dashed line)</label>
+          <label><input type="checkbox" id="show-N" checked><svg width="34" height="12" aria-hidden="true"><line x1="2" y1="6" x2="33" y2="6" stroke="#1e3a5f" stroke-width="3.2" stroke-dasharray="1 5" stroke-linecap="round"/></svg>Total (dotted line)</label>
+        </fieldset>
+        <div class="chart-box"><svg id="pop-chart" role="img" aria-labelledby="pop-chart-h pop-chart-desc" focusable="false"></svg></div>
+        <p class="visually-hidden" id="pop-chart-desc">Line graph of susceptible, resistant, and total cells by generation. The same values are listed in the data table below, and trends are described in the run summary.</p>
+
+        <div class="chart-head">
+          <h4 id="freq-chart-h">Resistance frequency by generation</h4>
+        </div>
+        <p class="note" style="margin-top:0">Shown separately because percentage and cell counts use different scales.</p>
+        <div class="chart-box"><svg id="freq-chart" role="img" aria-labelledby="freq-chart-h freq-chart-desc" focusable="false"></svg></div>
+        <p class="visually-hidden" id="freq-chart-desc">Line graph of resistant cells as a percentage of the total population, from 0 to 100 percent, by generation. Values are listed in the data table below.</p>
+
+        <div class="inspect">
+          <label for="inspect">Inspect a generation</label>
+          <input type="range" id="inspect" min="0" max="0" step="1" value="0" aria-describedby="readout">
+          <p class="readout" id="readout" aria-live="polite">Run the simulation to inspect values.</p>
+          <span class="hint">Use the arrow keys on this slider, or point to either graph, to read exact values. A vertical marker shows the selected generation on both graphs.</span>
+        </div>
+
+        <div class="summary-box" id="summary-box">
+          <h4 id="summary-h">Run summary (calculated from the results)</h4>
+          <div id="run-summary"><p>No results yet. Select Run Simulation.</p></div>
+        </div>
+
+        <h4 id="table-h">Data table</h4>
+        <p class="note" style="margin-top:0">Values are expected numbers of cells, rounded to whole cells. The table always matches the graphs.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="table-h">
+          <table class="data-table" id="data-table">
+            <caption id="data-caption">Simulation results by generation (no run yet)</caption>
+            <thead>
+              <tr><th scope="col">Generation</th><th scope="col">Susceptible (cells)</th><th scope="col">Resistant (cells)</th><th scope="col">Total (cells)</th><th scope="col">Resistance frequency (%)</th><th scope="col">New resistant mutants</th></tr>
+            </thead>
+            <tbody id="data-body"><tr><td colspan="6">No data yet.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="action-row">
+          <button type="button" id="btn-csv-sim">Download Results (CSV)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <details id="model-details">
+    <summary>Model Assumptions and Limitations</summary>
+    <div class="details-body">
+      <p><strong>This simulation is an educational model, not a clinical treatment tool.</strong> Its results cannot be used to choose antibiotics, doses, or treatment duration for any patient.</p>
+      <h4>Update equations (one generation, from t to t + 1)</h4>
+      <div class="equation" role="group" aria-label="Model equations">N(t)      = S(t) + R(t)                         total cells
+G(N)      = max(0, 1 − N/K)                     density factor (0 to 1, unitless)
+B_S       = r · G · S(t)                        offspring of susceptible cells
+B_R       = r · (1 − c) · G · R(t)              offspring of resistant cells
+M         = mutants among B_S                   0 if mutation is off; otherwise
+            M ~ Poisson(μ · B_S), capped at B_S  (seeded random draw)
+S'        = (1 − d) · S(t) + B_S − M            after reproduction and turnover
+R'        = (1 − d) · R(t) + B_R + M
+S(t + 1)  = S' · (1 − a)                        antibiotic-associated killing
+R(t + 1)  = R' · (1 − a · (1 − p))
+If S or R &lt; 0.5 cells, it is set to 0 (extinct).</div>
+      <table class="cmp-table" style="margin-top:.75rem">
+        <caption>Parameters</caption>
+        <thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Value or range</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">S, R, N</th><td style="text-align:left">Susceptible, resistant, and total cells</td><td>cells</td></tr>
+          <tr><th scope="row">K</th><td style="text-align:left">Carrying capacity</td><td>1,000,000 cells</td></tr>
+          <tr><th scope="row">N₀</th><td style="text-align:left">Starting population</td><td>100,000 cells</td></tr>
+          <tr><th scope="row">r</th><td style="text-align:left">Maximum offspring per cell per generation (at low density)</td><td>0.8 per generation</td></tr>
+          <tr><th scope="row">d</th><td style="text-align:left">Baseline death (turnover) per generation</td><td>0.2 per generation</td></tr>
+          <tr><th scope="row">c</th><td style="text-align:left">Fitness cost of resistance (reduction in R offspring)</td><td>0–0.20 (you choose)</td></tr>
+          <tr><th scope="row">a</th><td style="text-align:left">Fraction of susceptible cells killed by the antibiotic per generation</td><td>0, 0.10, 0.35, 0.70</td></tr>
+          <tr><th scope="row">p</th><td style="text-align:left">Resistance protection (reduction in killing of R)</td><td>0.50–1.00 (default 0.90)</td></tr>
+          <tr><th scope="row">μ</th><td style="text-align:left">Resistance mutations per susceptible-cell division</td><td>0, 10⁻⁷, 10⁻⁶, 10⁻⁵</td></tr>
+        </tbody>
+      </table>
+      <h4>Why these equations behave sensibly</h4>
+      <ul class="tight">
+        <li><strong>Carrying capacity.</strong> With r = 0.8 and d = 0.2, the total population can never exceed K. Without antibiotic and without resistance, it settles at N* = K(1 − d/r) = 750,000 cells. Ongoing turnover at that level means selection continues to act after growth stops.</li>
+        <li><strong>No negative populations or impossible frequencies.</strong> Every term is a product of non-negative numbers; frequency is R ÷ N × 100 and is reported as undefined (not 0) when no cells remain.</li>
+        <li><strong>Mutation does not create cells.</strong> Mutants are taken from susceptible offspring, so total births are unchanged. Antibiotics never convert S into R.</li>
+        <li><strong>Resistance does not win automatically.</strong> With no antibiotic, any cost c &gt; 0 makes resistant cells reproduce less, so their frequency declines. Under low pressure with a high cost and weaker protection, susceptible cells can still win.</li>
+        <li><strong>Deterministic expectations.</strong> With mutation off, results describe expected population behavior, not random individual events: identical settings always give identical results. With mutation on, the only random step is the number of new mutants, generated from your seed so the run is reproducible.</li>
+      </ul>
+      <h4>Established principles versus simplifying assumptions</h4>
+      <p><strong>Established biological principles represented:</strong> resistance mutations arise spontaneously and independently of antibiotic exposure; antibiotics select among existing variants; resistance is often, but not always, associated with a fitness cost; populations are limited by resources.</p>
+      <p><strong>Assumptions introduced for this educational model:</strong> fixed values of r, d, K, and kill fractions; a single cost value applied to all resistant cells; constant exposure every generation; no reversion of resistant cells to susceptibility.</p>
+      <h4>Limitations</h4>
+      <ul class="tight" id="limitations-list">
+        <li><strong>Simplified population structure:</strong> one well-mixed population with two genotypes; no multiple resistance mutations or intermediate resistance levels.</li>
+        <li><strong>No horizontal gene transfer:</strong> resistance spreads only by inheritance and mutation, not by plasmids, transposons, transformation, or transduction.</li>
+        <li><strong>Simplified antibiotic exposure:</strong> exposure is one of four abstract kill fractions applied identically every generation.</li>
+        <li><strong>No host immune response:</strong> no phagocytes, antibodies, or other host defenses remove bacteria.</li>
+        <li><strong>No spatial structure or biofilm formation:</strong> all cells experience the same conditions and share resources equally.</li>
+        <li><strong>No pharmacokinetics or pharmacodynamics:</strong> drug absorption, distribution, elimination, concentration over time, and MIC are not modeled.</li>
+        <li><strong>No organism-specific resistance mechanisms:</strong> enzymatic inactivation, target modification, efflux, and reduced permeability are not distinguished.</li>
+        <li><strong>Simplified fitness costs:</strong> real costs vary between mechanisms and environments and can be reduced by compensatory evolution.</li>
+        <li><strong>No persistence or tolerance:</strong> non-growing persister cells that survive treatment without resistance are not represented.</li>
+      </ul>
+    </div>
+  </details>
+</div>
+</section>
+
+<!-- ===================== SECTION 3 ===================== -->
+<section id="investigation" class="lesson-section" aria-labelledby="investigation-h">
+<div class="wrap">
+  <h2 id="investigation-h"><span class="section-num">3</span>Investigation and Assessment</h2>
+  <div class="callout warn" role="note"><strong>Save your work.</strong> Responses are kept only in this open page. Refreshing or closing the page erases unsaved progress. Use <strong>Download Investigation</strong> before you leave. Nothing you type is sent anywhere.</div>
+
+  <div class="field" style="max-width:32rem">
+    <label for="student-name">Name or course identifier (optional)</label>
+    <input type="text" id="student-name" autocomplete="off" aria-describedby="name-hint">
+    <span class="hint" id="name-hint">Use whatever your instructor requests. Do not enter sensitive information such as a student ID number or date of birth.</span>
+  </div>
+
+  <h3 id="hyp-h">Step 1. Hypothesis (before running the simulation)</h3>
+  <div class="response-block">
+    <label class="label" for="q-hypothesis">Predict how antibiotic exposure will affect the relative frequency of resistant bacteria. Explain your prediction using natural selection.</label>
+    <textarea id="q-hypothesis" data-response="hypothesis"></textarea>
+  </div>
+
+  <h3>Step 2. Controlled trials</h3>
+  <div class="card">
+    <p style="margin-top:0"><strong>Trial A: Baseline.</strong> Select <em>No antibiotic</em>, choose your starting conditions, run, and save as Trial A.</p>
+    <p><strong>Trial B: Antibiotic selection.</strong> Keep every other setting the same, select an antibiotic exposure level, run, and save as Trial B.</p>
+    <p style="margin-bottom:0">For each trial, record the initial and final resistance frequency, initial and final total population, and final resistant population. The comparison below fills these in from your saved runs.</p>
+  </div>
+
+  <h3 id="comparison-h" tabindex="-1">Step 3. Trial comparison</h3>
+  <div id="comparison"><p>Save Trial A and Trial B, then select <strong>Compare Trials</strong> (in Section 2 or here).</p></div>
+  <div class="action-row">
+    <button type="button" id="btn-compare-2">Compare Trials</button>
+    <button type="button" id="btn-load-a">Load Trial A settings into the controls</button>
+  </div>
+  <details class="support">
+    <summary>Percentage points versus percent change</summary>
+    <div class="details-body">
+      <p><strong>Percentage-point change</strong> is final frequency minus initial frequency. From 5% to 20% is +15 percentage points.</p>
+      <p><strong>Percent (relative) change</strong> compares a change to its starting value. A resistant population growing from 5,000 to 20,000 cells is a +300% change. Use percentage points for frequencies and percent change for population sizes, and say which one you are using.</p>
+    </div>
+  </details>
+
+  <h3>Step 4. Scientific reasoning and interpretation</h3>
+  <div class="response-block">
+    <label class="label" for="q-evidence">Evidence: Identify the most important quantitative difference between the two trials. Support your response with actual simulation values.</label>
+    <textarea id="q-evidence" data-response="evidence"></textarea>
+  </div>
+  <div class="response-block">
+    <label class="label" for="q-mechanism">Mechanism: Explain why antibiotic exposure may increase the frequency of resistant bacteria even when the absolute resistant population does not increase.</label>
+    <textarea id="q-mechanism" data-response="mechanism"></textarea>
+  </div>
+  <div class="response-block">
+    <label class="label" for="q-interpretation">Interpretation: Distinguish between resistance arising through mutation and resistant variants becoming more common through selection.</label>
+    <textarea id="q-interpretation" data-response="interpretation"></textarea>
+  </div>
+  <details class="support">
+    <summary>Optional exploration for the interpretation question</summary>
+    <div class="details-body">
+      <p>Two extra runs can help: set initial resistance to 0% with moderate or high exposure, then run once with mutation off and once with mutation on (keep the seed). Compare what happens to resistant cells. These runs do not need to be saved as trials, but you may cite them.</p>
+    </div>
+  </details>
+  <fieldset class="response-block">
+    <legend>Limitations: Identify two biological processes or clinical factors omitted from the model and explain how their absence limits interpretation of the results.</legend>
+    <label class="label" for="q-lim1">Limitation 1</label>
+    <textarea id="q-lim1" data-response="lim1"></textarea>
+    <label class="label" for="q-lim2" style="margin-top:.75rem">Limitation 2</label>
+    <textarea id="q-lim2" data-response="lim2"></textarea>
+  </fieldset>
+
+   <h3 id="assessment-h">Step 5. Review your investigation for submission</h3>
+   <p>Your hypothesis, two controlled trials, quantitative comparison, mechanism explanation, interpretation, and two model limitations together form <strong>one assessed investigation</strong>. You do not need to repeat your answers in a second report. Your instructor will assess your scientific reasoning using the rubric below (100 points).</p>
+   <div class="table-scroll" style="max-height:none" tabindex="0" role="region" aria-labelledby="rubric-caption">
+     <table class="rubric" id="rubric-table">
+       <caption id="rubric-caption">Investigation assessment rubric (100 points)</caption>
+       <thead><tr><th scope="col">Criterion</th><th scope="col">What full credit looks like</th><th scope="col" class="pts">Points</th></tr></thead>
+       <tbody></tbody>
+       <tfoot><tr><th scope="row">Total</th><td></td><td class="pts"><strong>100</strong></td></tr></tfoot>
+     </table>
+   </div>
+   <p class="note">Review and revise the responses you entered above. The completion check confirms required fields and flags numerical values for your review; it does not grade your explanations.</p>
+
+  <h3 id="check-h">Check, download, and submit</h3>
+  <div class="action-row">
+    <button type="button" id="btn-check">Check completion and numbers</button>
+    <button type="button" class="primary" id="btn-download-html">Download Investigation (HTML)</button>
+    <button type="button" id="btn-csv">Download Results (CSV)</button>
+    <button type="button" id="btn-print">Print / Save as PDF</button>
+  </div>
+  <div id="check-results" aria-live="polite"></div>
+  <div class="card" id="submission">
+    <h4 style="margin-top:0">Submission instructions</h4>
+    <ol class="tight">
+      <li>Select <strong>Download Investigation (HTML)</strong>. Open the file in a browser to review it; you can print it or save it as a PDF from there.</li>
+      <li>Upload the HTML or PDF file (and, if requested, the CSV file) to the instructor-designated LMS assignment.</li>
+      <li>If you choose the narrated alternative, upload your recording, its transcript, and your downloaded trial data instead (see <a href="#alt-submission">Alternative submission</a>).</li>
+    </ol>
+    <p class="note" style="margin-bottom:0">This page does not submit anything for you and does not store your work on a server.</p>
+  </div>
+</div>
+</section>
+
+<!-- ===================== SECTION 4 ===================== -->
+<section id="references" class="lesson-section" aria-labelledby="references-h">
+<div class="wrap">
+  <h2 id="references-h"><span class="section-num">4</span>References and Accessibility</h2>
+
+  <div class="grid-2">
+    <div>
+      <h3 id="alt-submission">Alternative submission: narrated explanation</h3>
+      <p>You may submit a narrated explanation (about 5–8 minutes) instead of the written final assessment. It is scored with the same rubric and must address the same five parts, using numerical values from your saved trials.</p>
+      <ul class="tight">
+        <li>Record with any accessible tool you prefer; this page does not record audio.</li>
+        <li>Include a transcript or accurate captions.</li>
+        <li>Still complete the hypothesis and trials, and upload your downloaded CSV or investigation file so your numbers can be checked.</li>
+      </ul>
+
+      <h3>Model scope</h3>
+      <p>The model omits horizontal gene transfer, host immunity, spatial structure and biofilms, drug pharmacokinetics and pharmacodynamics, organism-specific mechanisms, and variable fitness costs. See <a href="#model-details">Model Assumptions and Limitations</a> for details. Results illustrate principles of selection; they are not clinical guidance.</p>
+
+      <h3>Accessibility information</h3>
+      <ul class="tight">
+        <li>All controls work with a keyboard; no drag-and-drop or timed tasks.</li>
+        <li>Every graph has an equivalent data table, a calculated text summary, and a generation-by-generation readout.</li>
+        <li>Lines differ by pattern (solid, dashed, dotted) as well as color.</li>
+        <li>Animation can be turned off, and it is off automatically if your device requests reduced motion. Nothing flashes.</li>
+        <li>The layout reflows for phones and supports browser zoom.</li>
+      </ul>
+      <p class="note">Design target: WCAG 2.2 Level AA. Testing so far: automated checks (axe-core) and keyboard-only navigation in Chromium, plus phone and desktop layouts. Screen-reader testing (NVDA, JAWS, VoiceOver) has not yet been completed, so full conformance is not claimed. Report barriers to your instructor so alternatives can be arranged.</p>
+    </div>
+    <div class="refs">
+      <h3>Scientific and design references</h3>
+      <p>Andersson, D. I., &amp; Hughes, D. (2010). Antibiotic resistance and its cost: Is it possible to reverse resistance? <em>Nature Reviews Microbiology, 8</em>(4), 260–271. <a href="https://doi.org/10.1038/nrmicro2319">https://doi.org/10.1038/nrmicro2319</a></p>
+      <p>CAST. (2024). <em>Universal Design for Learning Guidelines version 3.0</em>. <a href="https://udlguidelines.cast.org">https://udlguidelines.cast.org</a></p>
+      <p>Centers for Disease Control and Prevention. (2019). <em>Antibiotic resistance threats in the United States, 2019</em>. U.S. Department of Health and Human Services. <a href="https://doi.org/10.15620/cdc:82532">https://doi.org/10.15620/cdc:82532</a></p>
+      <p>Gullberg, E., Cao, S., Berg, O. G., Ilbäck, C., Sandegren, L., Hughes, D., &amp; Andersson, D. I. (2011). Selection of resistant bacteria at very low antibiotic concentrations. <em>PLoS Pathogens, 7</em>(7), Article e1002158. <a href="https://doi.org/10.1371/journal.ppat.1002158">https://doi.org/10.1371/journal.ppat.1002158</a></p>
+      <p>Luria, S. E., &amp; Delbrück, M. (1943). Mutations of bacteria from virus sensitivity to virus resistance. <em>Genetics, 28</em>(6), 491–511. <a href="https://doi.org/10.1093/genetics/28.6.491">https://doi.org/10.1093/genetics/28.6.491</a></p>
+      <p>Melnyk, A. H., Wong, A., &amp; Kassen, R. (2015). The fitness costs of antibiotic resistance mutations. <em>Evolutionary Applications, 8</em>(3), 273–283. <a href="https://doi.org/10.1111/eva.12196">https://doi.org/10.1111/eva.12196</a></p>
+      <p>World Health Organization. (2026, July 16). <em>Antimicrobial resistance</em> [Fact sheet]. <a href="https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance">https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance</a></p>
+      <p>World Wide Web Consortium. (2023). <em>Web Content Accessibility Guidelines (WCAG) 2.2</em>. <a href="https://www.w3.org/TR/WCAG22/">https://www.w3.org/TR/WCAG22/</a></p>
+      <p class="note" style="text-indent:0;padding-left:0">Luria and Delbrück (1943) studied resistance to bacteriophage rather than antibiotics; their result, that resistance mutations arise before and independently of selection, is the foundation for the mutation assumption used here.</p>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">MIC 201 · Antibiotic Resistance: Selection Under Pressure · Educational model only; not for clinical decision-making. Runs entirely in your browser; no data is collected.</div>
+</footer>
+
+<div id="print-report" class="print-only" aria-hidden="true"></div>
+
+<!-- =====================================================================
+     MODEL (pure calculations, no DOM access). Testable outside the browser.
+     ===================================================================== -->
+<script id="model-script">
+var ResistanceModel = (function () {
+  'use strict';
+
+  /** Fixed model constants (see "Model Assumptions and Limitations"). */
+  var CONSTANTS = Object.freeze({
+    K: 1000000,            // carrying capacity (cells)
+    N0: 100000,            // starting total population (cells)
+    r: 0.8,                // max offspring per cell per generation at low density
+    d: 0.2,                // baseline per-generation death (turnover)
+    extinctionThreshold: 0.5 // expected sizes below half a cell are set to zero
+  });
+
+  /** Abstract exposure levels: fraction of susceptible cells killed per generation (a). */
+  var EXPOSURE = Object.freeze({
+    none:     { label: 'No antibiotic',               kill: 0.00 },
+    low:      { label: 'Low selection pressure',      kill: 0.10 },
+    moderate: { label: 'Moderate selection pressure', kill: 0.35 },
+    high:     { label: 'High selection pressure',     kill: 0.70 }
+  });
+
+  var DEFAULTS = Object.freeze({
+    exposure: 'none', initialFreq: 5, fitnessCost: 10, protection: 90,
+    mutationRate: 0, generations: 50, seed: 2026
+  });
+
+  /** Seeded pseudo-random number generator (mulberry32). Returns floats in [0, 1). */
+  function mulberry32(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /** Poisson-distributed integer with mean lambda (Knuth for small means, normal approximation for large). */
+  function poisson(lambda, rand) {
+    if (!(lambda > 0) || !isFinite(lambda)) return 0;
+    if (lambda < 30) {
+      var L = Math.exp(-lambda), k = 0, p = 1;
+      do { k++; p *= rand(); } while (p > L);
+      return k - 1;
+    }
+    var u1 = Math.max(rand(), 1e-12), u2 = rand();
+    var z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+    return Math.max(0, Math.round(lambda + Math.sqrt(lambda) * z));
+  }
+
+  /** Density factor G(N) = max(0, 1 - N/K); guards against K <= 0. */
+  function densityFactor(N, K) {
+    if (!(K > 0) || !isFinite(N)) return 0;
+    return Math.max(0, 1 - N / K);
+  }
+
+  function isInt(x) { return typeof x === 'number' && isFinite(x) && Math.floor(x) === x; }
+
+  /** Validate raw settings. Returns { ok, settings, errors } with numeric, range-checked values. */
+  function validateSettings(raw) {
+    raw = raw || {};
+    var errors = {};
+    var s = {};
+    s.exposure = Object.prototype.hasOwnProperty.call(EXPOSURE, raw.exposure) ? raw.exposure : null;
+    if (!s.exposure) errors.exposure = 'Choose an antibiotic exposure level.';
+
+    s.initialFreq = Number(raw.initialFreq);
+    if (!isFinite(s.initialFreq) || s.initialFreq < 0 || s.initialFreq > 100) errors.initialFreq = 'Initial resistance frequency must be between 0% and 100%.';
+
+    s.fitnessCost = Number(raw.fitnessCost);
+    if (!isFinite(s.fitnessCost) || s.fitnessCost < 0 || s.fitnessCost > 20) errors.fitnessCost = 'Fitness cost must be between 0% and 20%.';
+
+    s.protection = Number(raw.protection);
+    if (!isFinite(s.protection) || s.protection < 0 || s.protection > 100) errors.protection = 'Resistance protection must be between 0% and 100%.';
+
+    s.mutationRate = Number(raw.mutationRate);
+    if (!isFinite(s.mutationRate) || s.mutationRate < 0 || s.mutationRate > 1e-3) errors.mutationRate = 'Mutation rate must be between 0 and 0.001.';
+
+    s.generations = Number(raw.generations);
+    if (String(raw.generations).trim() === '' || !isInt(s.generations) || s.generations < 10 || s.generations > 100) errors.generations = 'Enter a whole number of generations from 10 to 100.';
+
+    s.seed = Number(raw.seed);
+    if (String(raw.seed).trim() === '' || !isInt(s.seed) || s.seed < 1 || s.seed > 2147483647) {
+      if (s.mutationRate > 0) errors.seed = 'Enter a whole-number seed from 1 to 2,147,483,647.';
+      else s.seed = DEFAULTS.seed; // seed is unused when mutation is off
+    }
+    return { ok: Object.keys(errors).length === 0, settings: s, errors: errors };
+  }
+
+  /** Convert validated settings to the per-generation parameter set used by step(). */
+  function buildParams(s) {
+    var a = EXPOSURE[s.exposure].kill;
+    var p = s.protection / 100;
+    return {
+      K: CONSTANTS.K, r: CONSTANTS.r, d: CONSTANTS.d,
+      cost: s.fitnessCost / 100,
+      killS: a,
+      killR: a * (1 - p),
+      mu: s.mutationRate,
+      threshold: CONSTANTS.extinctionThreshold
+    };
+  }
+
+  /**
+   * One generation. Order: density-dependent reproduction (with optional mutation among
+   * susceptible offspring) and baseline turnover, then antibiotic-associated killing.
+   */
+  function step(state, p, rand) {
+    var S = Math.max(0, state.S), R = Math.max(0, state.R);
+    var N = S + R;
+    var G = densityFactor(N, p.K);
+    var birthsS = p.r * G * S;
+    var birthsR = p.r * (1 - p.cost) * G * R;
+    var mutants = 0;
+    if (p.mu > 0 && birthsS >= 1 && rand) {
+      mutants = Math.min(Math.floor(birthsS), poisson(p.mu * birthsS, rand));
+    }
+    var Spre = (1 - p.d) * S + birthsS - mutants;
+    var Rpre = (1 - p.d) * R + birthsR + mutants;
+    var Snext = Math.max(0, Spre * (1 - p.killS));
+    var Rnext = Math.max(0, Rpre * (1 - p.killR));
+    if (Snext < p.threshold) Snext = 0;
+    if (Rnext < p.threshold) Rnext = 0;
+    return { S: Snext, R: Rnext, mutants: mutants, G: G, birthsS: birthsS, birthsR: birthsR, Spre: Spre, Rpre: Rpre };
+  }
+
+  function makePoint(g, S, R, m, cum) {
+    var N = S + R;
+    return { generation: g, S: S, R: R, N: N, freq: N > 0 ? (R / N) * 100 : null, newMutants: m, cumulativeMutants: cum };
+  }
+
+  /** Run a full simulation. Throws if settings are invalid. */
+  function simulate(rawSettings) {
+    var v = validateSettings(rawSettings);
+    if (!v.ok) throw new Error('Invalid settings: ' + Object.keys(v.errors).map(function (k) { return v.errors[k]; }).join(' '));
+    var s = v.settings;
+    var p = buildParams(s);
+    var rand = p.mu > 0 ? mulberry32(s.seed) : null;
+    var f0 = s.initialFreq / 100;
+    var R = CONSTANTS.N0 * f0;
+    var S = CONSTANTS.N0 - R;
+    var series = [makePoint(0, S, R, 0, 0)];
+    var cum = 0;
+    for (var g = 1; g <= s.generations; g++) {
+      var out = step({ S: S, R: R }, p, rand);
+      S = out.S; R = out.R; cum += out.mutants;
+      series.push(makePoint(g, S, R, out.mutants, cum));
+    }
+    return { settings: s, params: p, series: series, deterministic: p.mu === 0 };
+  }
+
+  /** Verify stated model safeguards. Returns an array of violation messages (empty = OK). */
+  function checkInvariants(run) {
+    var v = [];
+    var K = run.params.K;
+    run.series.forEach(function (pt) {
+      if (!(pt.S >= 0) || !(pt.R >= 0) || !isFinite(pt.S) || !isFinite(pt.R)) v.push('Gen ' + pt.generation + ': negative or non-finite population');
+      if (pt.N > K * (1 + 1e-9)) v.push('Gen ' + pt.generation + ': total exceeds carrying capacity');
+      if (pt.freq !== null && (pt.freq < 0 || pt.freq > 100)) v.push('Gen ' + pt.generation + ': frequency out of range');
+      if (pt.N === 0 && pt.freq !== null) v.push('Gen ' + pt.generation + ': frequency defined with no cells');
+    });
+    if (run.settings.initialFreq === 0 && run.params.mu === 0 && run.series.some(function (pt) { return pt.R !== 0; })) v.push('Resistant cells appeared with 0% initial resistance and mutation off');
+    return v;
+  }
+
+  /** Key metrics from a (possibly partial) series. */
+  function summarize(series, settings) {
+    var first = series[0], last = series[series.length - 1];
+    var m = {
+      generationsShown: last.generation,
+      S0: first.S, R0: first.R, N0: first.N, f0: first.freq,
+      S1: last.S, R1: last.R, N1: last.N, f1: last.freq,
+      ppChange: (first.freq !== null && last.freq !== null) ? last.freq - first.freq : null,
+      pctChangeR: first.R > 0 ? (last.R - first.R) / first.R * 100 : null,
+      pctChangeN: first.N > 0 ? (last.N - first.N) / first.N * 100 : null,
+      pctChangeS: first.S > 0 ? (last.S - first.S) / first.S * 100 : null,
+      totalMutants: last.cumulativeMutants,
+      sExtinctGen: null, rExtinctGen: null, rFirstGen: null,
+      peakR: first.R, peakRGen: 0, peakN: first.N, peakNGen: 0, minN: first.N, minNGen: 0
+    };
+    for (var i = 1; i < series.length; i++) {
+      var pt = series[i], prev = series[i - 1];
+      if (m.sExtinctGen === null && prev.S > 0 && pt.S === 0) m.sExtinctGen = pt.generation;
+      if (prev.R > 0 && pt.R === 0) m.rExtinctGen = pt.generation;
+      if (pt.R > 0 && m.rFirstGen === null && first.R === 0) m.rFirstGen = pt.generation;
+      if (pt.R > m.peakR) { m.peakR = pt.R; m.peakRGen = pt.generation; }
+      if (pt.N > m.peakN) { m.peakN = pt.N; m.peakNGen = pt.generation; }
+      if (pt.N < m.minN) { m.minN = pt.N; m.minNGen = pt.generation; }
+    }
+    if (last.R > 0) m.rExtinctGen = null;
+    return m;
+  }
+
+  /* ---------- Formatting helpers (shared by UI, report, and tests) ---------- */
+  function fmtInt(x) { return (x === null || x === undefined || !isFinite(x)) ? '—' : Math.round(x).toLocaleString('en-US'); }
+  function fmtPct(f) {
+    if (f === null || f === undefined || !isFinite(f)) return 'undefined (no cells)';
+    if (f === 0) return '0%';
+    if (f === 100) return '100%';
+    if (f < 0.01) return String(Number(f.toPrecision(2))) + '%';
+    if (f > 99.99) return '>99.99%';
+    return f.toFixed(2) + '%';
+  }
+  function fmtSigned(x, digits) { if (x === null || !isFinite(x)) return '—'; var s = x.toFixed(digits); if (Number(s) === 0) s = (0).toFixed(digits); return (Number(s) > 0 ? '+' : (Number(s) < 0 ? '' : '±')) + s.replace('-', '−'); }
+  function fmtRate(mu) { if (!mu) return 'Off'; var e = Math.round(Math.log10(mu)); return 'On, 10^' + e + ' per division'; }
+
+  function changeWord(a, b) {
+    if (a === 0 && b === 0) return 'stayed at';
+    if (a > 0 && Math.abs(b - a) / a < 0.01) return 'changed by less than 1%, from';
+    return b > a ? 'increased from' : 'decreased from';
+  }
+
+  /** Plain-language description of a (possibly partial) run. Every statement is computed from the data. */
+  function describe(series, settings) {
+    var m = summarize(series, settings);
+    var out = [];
+    var total = settings.generations;
+    var partial = m.generationsShown < total;
+    var lead = partial ? 'Through generation ' + m.generationsShown + ' of ' + total + ', the' : 'Over ' + total + ' generations, the';
+    out.push(lead + ' total population ' + changeWord(m.N0, m.N1) + ' ' + fmtInt(m.N0) + ' to ' + fmtInt(m.N1) + ' cells' +
+      (m.pctChangeN !== null ? ' (' + fmtSigned(m.pctChangeN, 1) + '% change)' : '') + '.' +
+      (m.minN < Math.min(m.N0, m.N1) * 0.95 ? ' Its lowest value was ' + fmtInt(m.minN) + ' cells at generation ' + m.minNGen + '.' : '') +
+      (m.peakN > Math.max(m.N0, m.N1) * 1.05 ? ' It peaked at ' + fmtInt(m.peakN) + ' cells at generation ' + m.peakNGen + '.' : ''));
+    if (m.sExtinctGen !== null) out.push('The susceptible population fell to zero at generation ' + m.sExtinctGen + ' (from ' + fmtInt(m.S0) + ' cells).');
+    else out.push('The susceptible population ' + changeWord(m.S0, m.S1) + ' ' + fmtInt(m.S0) + ' to ' + fmtInt(m.S1) + ' cells.');
+    if (m.R0 === 0 && m.peakR === 0) out.push('No resistant cells were present at any point.');
+    else if (m.R0 === 0) out.push('No resistant cells were present at the start. Resistant cells first appeared through mutation at generation ' + m.rFirstGen + '; the resistant population was ' + fmtInt(m.R1) + ' cells at the end' + (m.rExtinctGen !== null ? ' (it had fallen to zero at generation ' + m.rExtinctGen + ')' : '') + '.');
+    else {
+      var rs = 'The resistant population ' + changeWord(m.R0, m.R1) + ' ' + fmtInt(m.R0) + ' to ' + fmtInt(m.R1) + ' cells' + (m.pctChangeR !== null ? ' (' + fmtSigned(m.pctChangeR, 1) + '% change)' : '') + '.';
+      if (m.peakR > Math.max(m.R0, m.R1) * 1.05) rs += ' It peaked at ' + fmtInt(m.peakR) + ' cells at generation ' + m.peakRGen + '.';
+      if (m.rExtinctGen !== null) rs += ' It fell to zero at generation ' + m.rExtinctGen + '.';
+      out.push(rs);
+    }
+    if (m.f1 === null) out.push('No cells remained at the end, so resistance frequency is undefined for the final generation (it was ' + fmtPct(m.f0) + ' at the start).');
+    else if (Math.abs(m.ppChange) < 0.005) out.push('Resistance frequency did not change measurably (' + fmtPct(m.f0) + ' at the start and ' + fmtPct(m.f1) + ' at the end).');
+    else out.push('Resistance frequency ' + (m.ppChange > 0 ? 'increased' : 'decreased') + ' from ' + fmtPct(m.f0) + ' to ' + fmtPct(m.f1) + ' (' + fmtSigned(m.ppChange, 2) + ' percentage points).');
+    if (settings.mutationRate > 0) out.push(m.totalMutants + ' new resistant ' + (m.totalMutants === 1 ? 'cell' : 'cells') + ' arose through mutation (seed ' + settings.seed + ').');
+    else out.push('Mutation was off, so no new resistant variants arose during this run.');
+    return out;
+  }
+
+  var SETTING_LABELS = {
+    exposure: 'Antibiotic exposure', initialFreq: 'Initial resistance frequency', fitnessCost: 'Fitness cost of resistance',
+    protection: 'Resistance protection', mutationRate: 'Mutation', generations: 'Simulation duration', seed: 'Random seed'
+  };
+  function formatSetting(key, val) {
+    switch (key) {
+      case 'exposure': return EXPOSURE[val] ? EXPOSURE[val].label : String(val);
+      case 'initialFreq': case 'fitnessCost': case 'protection': return val + '%';
+      case 'mutationRate': return fmtRate(val);
+      case 'generations': return val + ' generations';
+      default: return String(val);
+    }
+  }
+  /** List settings that differ between two validated settings objects. Seed counts only if mutation is on in either. */
+  function settingsDiff(a, b) {
+    var keys = ['exposure', 'initialFreq', 'fitnessCost', 'protection', 'mutationRate', 'generations', 'seed'];
+    return keys.filter(function (k) {
+      if (k === 'seed' && !(a.mutationRate > 0 || b.mutationRate > 0)) return false;
+      return a[k] !== b[k];
+    }).map(function (k) { return { key: k, label: SETTING_LABELS[k], a: formatSetting(k, a[k]), b: formatSetting(k, b[k]) }; });
+  }
+
+  return {
+    CONSTANTS: CONSTANTS, EXPOSURE: EXPOSURE, DEFAULTS: DEFAULTS, SETTING_LABELS: SETTING_LABELS,
+    mulberry32: mulberry32, poisson: poisson, densityFactor: densityFactor,
+    validateSettings: validateSettings, buildParams: buildParams, step: step, simulate: simulate,
+    checkInvariants: checkInvariants, summarize: summarize, describe: describe,
+    settingsDiff: settingsDiff, formatSetting: formatSetting,
+    fmt: { int: fmtInt, pct: fmtPct, signed: fmtSigned, rate: fmtRate }
+  };
+})();
+if (typeof module !== 'undefined' && module.exports) { module.exports = ResistanceModel; }
+</script>
+
+<!-- =====================================================================
+     USER INTERFACE (rendering, controls, trials, worksheet, exports)
+     ===================================================================== -->
+<script>
+(function () {
+  'use strict';
+  var M = ResistanceModel, F = M.fmt;
+  var $ = function (id) { return document.getElementById(id); };
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var state = {
+    run: null,          // { id, settings, series, summary }
+    revealed: 0,        // number of series points displayed
+    timer: null,
+    paused: false,
+    trials: { A: null, B: null },
+    cursor: null,
+    nextId: 1,
+    dirty: false,
+    comparisonShown: false
+  };
+
+  var COLORS = { S: '#0f766e', R: '#9a3f12', N: '#1e3a5f', F: '#1e3a5f', grid: '#e3e8ef', axis: '#5b6676', text: '#334155' };
+
+  /* ------------------------------ Controls ------------------------------ */
+  function radioValue(name) { var el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : null; }
+  function setRadio(name, value) { var el = document.querySelector('input[name="' + name + '"][value="' + value + '"]'); if (el) el.checked = true; }
+
+  function readControls() {
+    return {
+      exposure: radioValue('exposure'),
+      initialFreq: radioValue('initialFreq'),
+      fitnessCost: $('cost').value,
+      protection: $('protection').value,
+      mutationRate: $('mutation').value,
+      generations: $('generations').value,
+      seed: $('seed').value
+    };
+  }
+
+  function writeControls(s) {
+    setRadio('exposure', s.exposure);
+    setRadio('initialFreq', String(s.initialFreq));
+    $('cost').value = s.fitnessCost; updateCostOutput();
+    $('protection').value = String(s.protection);
+    var opt = Array.prototype.find.call($('mutation').options, function (o) { return Number(o.value) === Number(s.mutationRate); });
+    $('mutation').value = opt ? opt.value : '0';
+    $('generations').value = s.generations;
+    $('seed').value = s.seed;
+    clearFieldErrors();
+    updateDiffStatus();
+  }
+
+  function updateCostOutput() {
+    var v = $('cost').value;
+    $('cost-out').textContent = v + '%';
+    $('cost').setAttribute('aria-valuetext', v + ' percent');
+  }
+
+  function clearFieldErrors() {
+    ['generations', 'seed'].forEach(function (id) { $(id).removeAttribute('aria-invalid'); $(id + '-error').textContent = ''; });
+  }
+
+  function showFieldErrors(errors) {
+    clearFieldErrors();
+    var first = null;
+    ['generations', 'seed'].forEach(function (id) {
+      if (errors[id]) { $(id).setAttribute('aria-invalid', 'true'); $(id + '-error').textContent = errors[id]; if (!first) first = $(id); }
+    });
+    return first;
+  }
+
+  function setStatus(msg, kind) {
+    var el = $('status');
+    el.className = 'status' + (kind ? ' ' + kind : '');
+    el.textContent = msg;
+  }
+
+  /* --------------------------- Run lifecycle ---------------------------- */
+  function isRunning() { return state.timer !== null; }
+  function isComplete() { return state.run && state.revealed >= state.run.series.length; }
+
+  function stopTimer() { if (state.timer !== null) { clearInterval(state.timer); state.timer = null; } }
+
+  function runSimulation() {
+    var v = M.validateSettings(readControls());
+    if (!v.ok) {
+      var first = showFieldErrors(v.errors);
+      setStatus('The simulation did not run. ' + Object.keys(v.errors).map(function (k) { return v.errors[k]; }).join(' '), 'warn');
+      if (first) first.focus();
+      return;
+    }
+    clearFieldErrors();
+    stopTimer();
+    var result = M.simulate(v.settings);
+    var problems = M.checkInvariants(result);
+    if (problems.length && window.console) console.warn('Model invariant check:', problems);
+    state.run = { id: state.nextId++, settings: result.settings, series: result.series, deterministic: result.deterministic };
+    state.paused = false;
+    state.cursor = null;
+    $('inspect').max = String(result.settings.generations);
+    var hypothesisEmpty = !$('q-hypothesis').value.trim();
+    var tip = hypothesisEmpty ? ' Tip: record your hypothesis in Section 3 before comparing trials.' : '';
+    var animated = radioValue('speed') === 'animated' && !reducedMotion;
+    if (!animated) {
+      state.revealed = result.series.length;
+      render();
+      completeRun(tip);
+    } else {
+      state.revealed = 1;
+      render();
+      setStatus('Running ' + describeSettings(result.settings) + '.' + tip);
+      var interval = Math.max(25, Math.min(80, Math.round(2600 / result.settings.generations)));
+      state.timer = setInterval(advance, interval);
+    }
+    updateButtons();
+  }
+
+  function advance() {
+    if (!state.run) { stopTimer(); return; }
+    state.revealed = Math.min(state.run.series.length, state.revealed + 1);
+    render();
+    if (state.revealed >= state.run.series.length) { stopTimer(); completeRun(''); }
+  }
+
+  function completeRun(tip) {
+    var s = state.run.settings;
+    var last = state.run.series[state.run.series.length - 1];
+    setStatus('Run complete: ' + s.generations + ' generations. Final resistance frequency ' + F.pct(last.freq) + '; final total ' + F.int(last.N) + ' cells. You can now save this run as a trial.' + (tip || ''), 'ok');
+    updateButtons();
+  }
+
+  function pauseRun() {
+    if (!isRunning()) { setStatus(state.paused ? 'Already paused at generation ' + currentGen() + '. Select Resume to continue.' : 'Nothing is running to pause.'); return; }
+    stopTimer();
+    state.paused = true;
+    setStatus('Paused at generation ' + currentGen() + ' of ' + state.run.settings.generations + '. Select Resume to continue or Run Simulation to start over.');
+    updateButtons();
+  }
+
+  function resumeRun() {
+    if (!state.paused || !state.run || isComplete()) { setStatus(isRunning() ? 'The simulation is already running.' : 'There is no paused run to resume.'); return; }
+    state.paused = false;
+    var interval = Math.max(25, Math.min(80, Math.round(2600 / state.run.settings.generations)));
+    state.timer = setInterval(advance, interval);
+    setStatus('Resumed at generation ' + currentGen() + '.');
+    updateButtons();
+  }
+
+  function resetAll() {
+    stopTimer();
+    state.run = null; state.revealed = 0; state.paused = false; state.cursor = null;
+    writeControls(M.DEFAULTS);
+    $('inspect').max = '0'; $('inspect').value = '0';
+    render();
+    setStatus('Reset. Settings returned to defaults and the current run was cleared. Saved trials were kept.');
+    updateButtons();
+  }
+
+  function currentGen() { return state.run ? state.run.series[Math.max(0, state.revealed - 1)].generation : 0; }
+
+  function updateButtons() {
+    setAria($('btn-pause'), isRunning());
+    setAria($('btn-resume'), state.paused && !!state.run && !isComplete());
+    setAria($('btn-save'), !!isComplete());
+    var both = !!(state.trials.A && state.trials.B);
+    setAria($('btn-compare'), both); setAria($('btn-compare-2'), both);
+    setAria($('btn-load-a'), !!state.trials.A);
+  }
+  function setAria(btn, enabled) { if (enabled) btn.removeAttribute('aria-disabled'); else btn.setAttribute('aria-disabled', 'true'); }
+
+  function describeSettings(s) {
+    return [M.formatSetting('exposure', s.exposure), s.initialFreq + '% initial resistance', s.fitnessCost + '% fitness cost',
+      s.protection + '% protection', 'mutation ' + (s.mutationRate > 0 ? M.formatSetting('mutationRate', s.mutationRate).replace('On, ', '') + ', seed ' + s.seed : 'off'),
+      s.generations + ' generations'].join(', ');
+  }
+
+  /* ------------------------------ Rendering ----------------------------- */
+  function visibleSeries() { return state.run ? state.run.series.slice(0, state.revealed) : []; }
+
+  function render() {
+    var data = visibleSeries();
+    var gens = state.run ? state.run.settings.generations : Number($('generations').value) || 50;
+    renderPopChart(data, gens);
+    renderFreqChart(data, gens);
+    renderTable(data);
+    renderSummary(data);
+    renderReadout();
+    $('progress').textContent = state.run ? 'Generation ' + currentGen() + ' of ' + state.run.settings.generations + (isComplete() ? ' (complete)' : state.paused ? ' (paused)' : '') : 'No run yet.';
+  }
+
+  function compact(v) {
+    if (v >= 1e6) return (v / 1e6).toString().replace(/\.0+$/, '') + 'M';
+    if (v >= 1e3) return (v / 1e3).toString().replace(/\.0+$/, '') + 'k';
+    return String(v);
+  }
+
+  function niceStep(max, target) {
+    var raw = max / target; var steps = [1, 2, 5, 10, 20, 25, 50];
+    for (var i = 0; i < steps.length; i++) if (steps[i] >= raw) return steps[i];
+    return Math.ceil(raw / 10) * 10;
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /** Generic SVG line chart drawn from model data. */
+  function drawChart(svg, cfg) {
+    var box = svg.parentElement.getBoundingClientRect();
+    var w = Math.max(280, Math.floor(box.width || 640));
+    var narrow = w < 520;
+    var h = narrow ? 230 : 280;
+    var m = { l: narrow ? 50 : 66, r: 14, t: 12, b: 44 };
+    var iw = w - m.l - m.r, ih = h - m.t - m.b;
+    var xMax = Math.max(1, cfg.xMax);
+    var X = function (g) { return m.l + (g / xMax) * iw; };
+    var Y;
+    if (cfg.log) {
+      var lmax = Math.log10(cfg.yMax);
+      Y = function (v) { if (!(v >= 0.5)) return null; return m.t + ih - (Math.log10(Math.max(1, v)) / lmax) * ih; };
+    } else {
+      Y = function (v) { if (v === null || !isFinite(v)) return null; return m.t + ih - (v / cfg.yMax) * ih; };
+    }
+    var fs = narrow ? 11 : 12;
+    var parts = [];
+    // y grid and ticks
+    var yTicks = cfg.log ? [1, 10, 100, 1e3, 1e4, 1e5, 1e6] : cfg.yTicks;
+    yTicks.forEach(function (t) {
+      var y = cfg.log ? m.t + ih - (Math.log10(t) / Math.log10(cfg.yMax)) * ih : Y(t);
+      parts.push('<line x1="' + m.l + '" x2="' + (m.l + iw) + '" y1="' + y + '" y2="' + y + '" stroke="' + COLORS.grid + '"/>');
+      parts.push('<text x="' + (m.l - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="' + fs + '" fill="' + COLORS.text + '">' + esc(cfg.yFmt(t)) + '</text>');
+    });
+    // x ticks
+    var xs = niceStep(xMax, narrow ? 5 : 10);
+    for (var g = 0; g <= xMax; g += xs) {
+      var x = X(g);
+      parts.push('<line x1="' + x + '" x2="' + x + '" y1="' + (m.t + ih) + '" y2="' + (m.t + ih + 5) + '" stroke="' + COLORS.axis + '"/>');
+      parts.push('<text x="' + x + '" y="' + (m.t + ih + 18) + '" text-anchor="middle" font-size="' + fs + '" fill="' + COLORS.text + '">' + g + '</text>');
+    }
+    // axes
+    parts.push('<line x1="' + m.l + '" x2="' + m.l + '" y1="' + m.t + '" y2="' + (m.t + ih) + '" stroke="' + COLORS.axis + '"/>');
+    parts.push('<line x1="' + m.l + '" x2="' + (m.l + iw) + '" y1="' + (m.t + ih) + '" y2="' + (m.t + ih) + '" stroke="' + COLORS.axis + '"/>');
+    parts.push('<text x="' + (m.l + iw / 2) + '" y="' + (h - 6) + '" text-anchor="middle" font-size="' + fs + '" fill="' + COLORS.text + '" font-weight="600">Generation (model time step)</text>');
+    parts.push('<text transform="translate(' + (narrow ? 12 : 14) + ',' + (m.t + ih / 2) + ') rotate(-90)" text-anchor="middle" font-size="' + fs + '" fill="' + COLORS.text + '" font-weight="600">' + esc(cfg.yLabel) + '</text>');
+    // series
+    cfg.series.forEach(function (s) {
+      if (!s.visible || !cfg.data.length) return;
+      var d = '', pen = false;
+      cfg.data.forEach(function (pt) {
+        var y = Y(pt[s.key]);
+        if (y === null) { pen = false; return; }
+        d += (pen ? 'L' : 'M') + X(pt.generation).toFixed(1) + ' ' + y.toFixed(1);
+        pen = true;
+      });
+      if (d) parts.push('<path d="' + d + '" fill="none" stroke="' + s.color + '" stroke-width="' + s.width + '"' + (s.dash ? ' stroke-dasharray="' + s.dash + '"' : '') + ' stroke-linecap="round" stroke-linejoin="round"/>');
+      // single-point series still visible
+      if (cfg.data.length === 1 && Y(cfg.data[0][s.key]) !== null) parts.push('<circle cx="' + X(0) + '" cy="' + Y(cfg.data[0][s.key]) + '" r="3" fill="' + s.color + '"/>');
+    });
+    if (!cfg.data.length) parts.push('<text x="' + (m.l + iw / 2) + '" y="' + (m.t + ih / 2) + '" text-anchor="middle" font-size="' + (fs + 1) + '" fill="' + COLORS.text + '">Run the simulation to display results.</text>');
+    // cursor
+    if (state.cursor !== null && cfg.data.length && state.cursor < cfg.data.length) {
+      var cx = X(state.cursor);
+      parts.push('<line x1="' + cx + '" x2="' + cx + '" y1="' + m.t + '" y2="' + (m.t + ih) + '" stroke="#111827" stroke-width="1" stroke-dasharray="3 3"/>');
+      cfg.series.forEach(function (s) {
+        if (!s.visible) return;
+        var cy = Y(cfg.data[state.cursor][s.key]);
+        if (cy !== null) parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="#fff" stroke="' + s.color + '" stroke-width="2"/>');
+      });
+    }
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    svg.setAttribute('width', w); svg.setAttribute('height', h);
+    svg.innerHTML = parts.join('');
+    svg._layout = { m: m, iw: iw, xMax: xMax };
+  }
+
+  function renderPopChart(data, gens) {
+    drawChart($('pop-chart'), {
+      data: data, xMax: gens, yMax: M.CONSTANTS.K, log: $('log-scale').checked,
+      yTicks: [0, 200000, 400000, 600000, 800000, 1000000], yFmt: compact,
+      yLabel: 'Population size (cells)',
+      series: [
+        { key: 'S', color: COLORS.S, width: 2.5, dash: null, visible: $('show-S').checked },
+        { key: 'R', color: COLORS.R, width: 2.5, dash: '8 4', visible: $('show-R').checked },
+        { key: 'N', color: COLORS.N, width: 3.2, dash: '1 5', visible: $('show-N').checked }
+      ]
+    });
+  }
+
+  function renderFreqChart(data, gens) {
+    drawChart($('freq-chart'), {
+      data: data, xMax: gens, yMax: 100, log: false,
+      yTicks: [0, 20, 40, 60, 80, 100], yFmt: function (v) { return v + '%'; },
+      yLabel: 'Resistant cells (% of total)',
+      series: [{ key: 'freq', color: COLORS.F, width: 2.5, dash: null, visible: true }]
+    });
+  }
+
+  function renderTable(data) {
+    var body = $('data-body');
+    if (!data.length) {
+      body.innerHTML = '<tr><td colspan="6">No data yet.</td></tr>';
+      $('data-caption').textContent = 'Simulation results by generation (no run yet)';
+      return;
+    }
+    var s = state.run.settings;
+    $('data-caption').textContent = 'Simulation results by generation: ' + describeSettings(s) + (isComplete() ? '' : ' (in progress, through generation ' + currentGen() + ')');
+    var rows = data.map(function (pt) {
+      return '<tr><th scope="row">' + pt.generation + '</th><td>' + F.int(pt.S) + '</td><td>' + F.int(pt.R) + '</td><td>' + F.int(pt.N) + '</td><td>' + (pt.freq === null ? 'undefined' : F.pct(pt.freq).replace('%', '')) + '</td><td>' + (s.mutationRate > 0 ? pt.newMutants : '—') + '</td></tr>';
+    });
+    body.innerHTML = rows.join('');
+  }
+
+  function renderSummary(data) {
+    var el = $('run-summary');
+    if (!data.length) { el.innerHTML = '<p>No results yet. Select Run Simulation.</p>'; return; }
+    var lines = M.describe(data, state.run.settings);
+    el.innerHTML = '<p class="note" style="margin:0 0 .25rem">Settings: ' + esc(describeSettings(state.run.settings)) + '.</p><ul>' + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
+  }
+
+  function renderReadout() {
+    var data = visibleSeries();
+    var el = $('readout');
+    if (!data.length) { el.textContent = 'Run the simulation to inspect values.'; return; }
+    var g = state.cursor === null ? data.length - 1 : Math.min(state.cursor, data.length - 1);
+    var pt = data[g];
+    $('inspect').value = String(g);
+    el.textContent = 'Generation ' + pt.generation + ': susceptible ' + F.int(pt.S) + ' cells; resistant ' + F.int(pt.R) + ' cells; total ' + F.int(pt.N) + ' cells; resistance frequency ' + F.pct(pt.freq) + '.';
+  }
+
+  function setCursor(g) {
+    var data = visibleSeries();
+    if (!data.length) return;
+    state.cursor = Math.max(0, Math.min(data.length - 1, g));
+    renderPopChart(data, state.run.settings.generations);
+    renderFreqChart(data, state.run.settings.generations);
+    renderReadout();
+  }
+
+  function pointerToGen(svg, evt) {
+    var L = svg._layout; if (!L) return null;
+    var rect = svg.getBoundingClientRect();
+    var scale = rect.width / Number(svg.getAttribute('width'));
+    var x = (evt.clientX - rect.left) / scale - L.m.l;
+    return Math.round((x / L.iw) * L.xMax);
+  }
+
+  /* ------------------------------- Trials ------------------------------- */
+  function saveTrial() {
+    if (!isComplete()) { setStatus(state.run ? 'Let the run finish (or select Run Simulation with immediate results) before saving it as a trial.' : 'Run a simulation to completion before saving a trial.', 'warn'); return; }
+    var slot = $('save-slot').value;
+    if (slot === 'A' && state.run.settings.exposure !== 'none') { setStatus('Trial A must use no antibiotic exposure. Choose No antibiotic, run again, then save.', 'warn'); return; }
+    if (slot === 'B' && state.run.settings.exposure === 'none') { setStatus('Trial B must use an antibiotic exposure level. Choose low, moderate, or high exposure, then rerun.', 'warn'); return; }
+    var replaced = !!state.trials[slot];
+    var run = state.run;
+    state.trials[slot] = { id: run.id, slot: slot, settings: run.settings, series: run.series, savedAt: new Date() };
+    state.dirty = true;
+    var msg = 'Saved as Trial ' + slot + (replaced ? ' (replacing the earlier Trial ' + slot + ')' : '') + '.';
+    var kind = 'ok';
+    if (slot === 'A' && run.settings.exposure !== 'none') { msg += ' Note: Trial A is intended as a baseline with no antibiotic.'; kind = 'warn'; }
+    if (state.trials.A && state.trials.B) {
+      var diff = M.settingsDiff(state.trials.A.settings, state.trials.B.settings);
+      if (diff.length > 1) { msg += ' Warning: Trials A and B differ in ' + diff.length + ' variables (' + diff.map(function (d) { return d.label; }).join(', ') + '). A controlled comparison changes only one.'; kind = 'warn'; }
+      else if (diff.length === 0) { msg += ' Note: Trials A and B have identical settings.'; kind = 'warn'; }
+      else msg += ' Trials A and B differ in one variable: ' + diff[0].label + '. Select Compare Trials.';
+    } else if (slot === 'A') {
+      $('save-slot').value = 'B';
+      msg += ' Next: keep these settings, choose an antibiotic exposure level, run, and save as Trial B.';
+    }
+    setStatus(msg, kind);
+    renderTrialList();
+    updateDiffStatus();
+    updateButtons();
+    if (state.comparisonShown) renderComparison(false);
+  }
+
+  function renderTrialList() {
+    var ul = $('trial-list');
+    ul.innerHTML = '';
+    ['A', 'B'].forEach(function (slot) {
+      var t = state.trials[slot];
+      if (!t) return;
+      var last = t.series[t.series.length - 1];
+      var li = document.createElement('li');
+      li.innerHTML = '<strong>Trial ' + slot + '</strong>: ' + esc(describeSettings(t.settings)) + '. Final frequency ' + esc(F.pct(last.freq)) + '. ';
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'link-btn';
+      b.textContent = 'Load Trial ' + slot + ' settings';
+      b.addEventListener('click', function () { loadTrialSettings(slot); });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+  }
+
+  function loadTrialSettings(slot) {
+    var t = state.trials[slot];
+    if (!t) { setStatus('Trial ' + slot + ' has not been saved yet.', 'warn'); return; }
+    stopTimer(); state.paused = false;
+    writeControls(t.settings);
+    setStatus('Trial ' + slot + ' settings loaded into the controls. Select Run Simulation to rerun these exact conditions' + (t.settings.mutationRate > 0 ? ' (same seed, so identical results)' : '') + '.');
+    updateButtons();
+    $('controls-h').scrollIntoView();
+    document.querySelector('input[name="exposure"]:checked').focus();
+  }
+
+  function updateDiffStatus() {
+    var el = $('diff-status');
+    if (!state.trials.A) { el.className = 'status'; el.textContent = 'Save Trial A to begin a controlled comparison.'; return; }
+    var v = M.validateSettings(readControls());
+    if (!v.ok) { el.className = 'status warn'; el.textContent = 'Some current settings are invalid; fix them to compare with Trial A.'; return; }
+    var diff = M.settingsDiff(state.trials.A.settings, v.settings);
+    if (diff.length === 0) { el.className = 'status'; el.textContent = 'Current settings match Trial A.'; }
+    else if (diff.length === 1) { el.className = 'status ok'; el.textContent = 'Current settings differ from Trial A in one variable: ' + diff[0].label + ' (' + diff[0].a + ' → ' + diff[0].b + ').'; }
+    else { el.className = 'status warn'; el.textContent = 'Warning: current settings differ from Trial A in ' + diff.length + ' variables: ' + diff.map(function (d) { return d.label; }).join(', ') + '. A controlled comparison changes only one. Use “Load Trial A settings” to return to the baseline.'; }
+  }
+
+  function trialMetrics(t) { return M.summarize(t.series, t.settings); }
+
+  function comparisonTableHTML(forReport) {
+    var A = state.trials.A, B = state.trials.B;
+    var a = trialMetrics(A), b = trialMetrics(B);
+    var diffKeys = M.settingsDiff(A.settings, B.settings).map(function (d) { return d.key; });
+    function settingRow(key) {
+      var changed = diffKeys.indexOf(key) >= 0;
+      return '<tr' + (changed && !forReport ? ' class="changed"' : '') + '><th scope="row">' + esc(M.SETTING_LABELS[key]) + (changed ? (forReport ? ' (changed)' : '<span class="tag">Changed</span>') : '') + '</th><td>' + esc(M.formatSetting(key, A.settings[key])) + '</td><td>' + esc(M.formatSetting(key, B.settings[key])) + '</td></tr>';
+    }
+    function row(label, va, vb) { return '<tr><th scope="row">' + esc(label) + '</th><td>' + esc(va) + '</td><td>' + esc(vb) + '</td></tr>'; }
+    var pctR = function (m) { return m.pctChangeR === null ? 'Not defined (initial resistant population was 0)' : F.signed(m.pctChangeR, 1) + '%'; };
+    var pp = function (m) { return m.ppChange === null ? 'Not defined (no cells remained)' : F.signed(m.ppChange, 2) + ' percentage points'; };
+    var showSeed = A.settings.mutationRate > 0 || B.settings.mutationRate > 0;
+    var html = '<table class="cmp-table" id="cmp-table"><caption>Comparison of Trial A and Trial B (filled automatically from saved runs)</caption>' +
+      '<thead><tr><th scope="col">Measurement</th><th scope="col">Trial A</th><th scope="col">Trial B</th></tr></thead>' +
+      '<tbody><tr><th scope="rowgroup" colspan="3">Settings</th></tr>' +
+      ['exposure', 'initialFreq', 'fitnessCost', 'protection', 'mutationRate', 'generations'].concat(showSeed ? ['seed'] : []).map(settingRow).join('') +
+      '</tbody><tbody><tr><th scope="rowgroup" colspan="3">Results</th></tr>' +
+      row('Initial total population', F.int(a.N0) + ' cells', F.int(b.N0) + ' cells') +
+      row('Initial resistance frequency', F.pct(a.f0), F.pct(b.f0)) +
+      row('Final resistance frequency', F.pct(a.f1), F.pct(b.f1)) +
+      row('Change in resistance frequency', pp(a), pp(b)) +
+      row('Final susceptible population', F.int(a.S1) + ' cells', F.int(b.S1) + ' cells') +
+      row('Final resistant population', F.int(a.R1) + ' cells', F.int(b.R1) + ' cells') +
+      row('Percent change in resistant population', pctR(a), pctR(b)) +
+      row('Final total population', F.int(a.N1) + ' cells', F.int(b.N1) + ' cells') +
+      (showSeed ? row('New resistant mutants during run', String(a.totalMutants), String(b.totalMutants)) : '') +
+      '</tbody></table>';
+    return html;
+  }
+
+  function integrityMessages() {
+    var A = state.trials.A, B = state.trials.B;
+    var diff = M.settingsDiff(A.settings, B.settings);
+    var msgs = [];
+    if (diff.length === 0) msgs.push({ kind: 'warn', text: 'Trials A and B have identical settings, so no independent variable was changed.' });
+    else if (diff.length === 1) {
+      msgs.push({ kind: diff[0].key === 'exposure' ? 'ok' : 'warn', text: 'One variable changed: ' + diff[0].label + ' (' + diff[0].a + ' in Trial A, ' + diff[0].b + ' in Trial B).' + (diff[0].key === 'exposure' ? ' All other settings were held constant.' : ' This investigation asks you to change antibiotic exposure.') });
+    } else {
+      msgs.push({ kind: 'warn', text: 'Warning: ' + diff.length + ' variables changed between trials (' + diff.map(function (d) { return d.label + ': ' + d.a + ' → ' + d.b; }).join('; ') + '). Differences in results cannot be attributed to a single variable. Load Trial A settings, change only antibiotic exposure, and rerun Trial B.' });
+    }
+    if (A.settings.exposure !== 'none') msgs.push({ kind: 'warn', text: 'Trial A used antibiotic exposure; the baseline trial is intended to have none.' });
+    return msgs;
+  }
+
+  function renderComparison(moveFocus) {
+    var el = $('comparison');
+    if (!(state.trials.A && state.trials.B)) {
+      var missing = ['A', 'B'].filter(function (s) { return !state.trials[s]; }).map(function (s) { return 'Trial ' + s; }).join(' and ');
+      el.innerHTML = '<p class="callout warn" role="alert"><strong>Not ready.</strong> Save ' + missing + ' before comparing.</p>';
+      setStatus('Comparison not available yet: save ' + missing + ' first.', 'warn');
+      return;
+    }
+    state.comparisonShown = true;
+    var msgs = integrityMessages();
+    el.innerHTML = msgs.map(function (m) { return '<div class="callout ' + m.kind + '"><strong>' + (m.kind === 'ok' ? 'Controlled comparison.' : 'Check your design.') + '</strong>' + esc(m.text) + '</div>'; }).join('') +
+      '<div class="table-scroll" style="max-height:none" tabindex="0" role="region" aria-label="Trial comparison table">' + comparisonTableHTML(false) + '</div>' +
+      '<p class="note">Percentage-point change = final frequency − initial frequency. Percent change in the resistant population = (final − initial) ÷ initial × 100. Interpretation of these differences is part of your worksheet.</p>';
+    if (moveFocus) {
+      $('comparison-h').focus();
+      setStatus('Comparison updated in Section 3.', msgs.some(function (m) { return m.kind === 'warn'; }) ? 'warn' : 'ok');
+    }
+  }
+
+  /* ------------------------- Worksheet and checks ------------------------ */
+  var RUBRIC = [
+    ['Experimental design and controlled comparison', 'States the question and a testable hypothesis grounded in natural selection; Trials A and B differ only in antibiotic exposure; names the controlled variables.', 20],
+    ['Accuracy of quantitative evidence', 'Reports initial and final values that match the saved trials; uses percentage points for frequency changes and percent change for population sizes; distinguishes frequency from absolute numbers.', 20],
+    ['Explanation of natural selection and resistance', 'Explains differential survival and reproduction of existing variants; connects antibiotic exposure and fitness cost to the observed changes in S, R, and total population; avoids implying that bacteria adapt intentionally or that antibiotics cause resistance mutations.', 25],
+    ['Scientific interpretation and reasoning', 'Distinguishes selection of existing resistant variants from emergence of new mutations and states which occurred in the trials; conclusions follow from, and stay within, the evidence.', 20],
+    ['Evaluation of model limitations', 'Identifies two meaningful omitted processes or clinical factors and explains how each could change the outcome or limit application to real infections.', 15]
+  ];
+
+  function renderRubric() {
+    $('rubric-table').querySelector('tbody').innerHTML = RUBRIC.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td><td class="pts">' + r[2] + '</td></tr>'; }).join('');
+  }
+
+  var RESPONSE_FIELDS = [
+    ['q-hypothesis', 'Hypothesis'], ['q-evidence', 'Evidence'], ['q-mechanism', 'Mechanism'], ['q-interpretation', 'Interpretation'],
+    ['q-lim1', 'Limitation 1'], ['q-lim2', 'Limitation 2']
+  ];
+  /** Candidate numbers from saved trials for the numerical consistency check. */
+  function trialNumbers() {
+    var vals = [];
+    ['A', 'B'].forEach(function (slot) {
+      var t = state.trials[slot]; if (!t) return;
+      var m = trialMetrics(t);
+      [['f0', 'pct'], ['f1', 'pct'], ['ppChange', 'pct'], ['pctChangeR', 'pct'], ['pctChangeN', 'pct'], ['N0', 'count'], ['N1', 'count'], ['S1', 'count'], ['R1', 'count'], ['R0', 'count'], ['S0', 'count'], ['peakR', 'count'], ['minN', 'count']].forEach(function (k) {
+        var v = m[k[0]]; if (v !== null && isFinite(v)) { vals.push({ v: v, type: k[1] }); if (k[0] === 'ppChange' || k[0] === 'pctChangeR' || k[0] === 'pctChangeN') vals.push({ v: Math.abs(v), type: k[1] }); }
+      });
+    });
+    return vals;
+  }
+
+  function numericCheck(text) {
+    var found = (text.match(/\d[\d,]*(\.\d+)?/g) || []).map(function (s) { return { raw: s, v: Number(s.replace(/,/g, '')) }; }).filter(function (n) { return isFinite(n.v); });
+    var cands = trialNumbers();
+    var matched = [], unmatched = [];
+    found.forEach(function (n) {
+      var ok = cands.some(function (c) {
+        if (c.type === 'pct') return Math.abs(c.v - n.v) <= Math.max(0.15, Math.abs(c.v) * 0.02);
+        return Math.abs(c.v - n.v) <= Math.max(1, Math.abs(c.v) * 0.01);
+      });
+      (ok ? matched : unmatched).push(n.raw);
+    });
+    return { matched: matched, unmatched: unmatched };
+  }
+
+  function checkCompletion() {
+    var items = [];
+    items.push([!!state.trials.A, 'Trial A saved']);
+    items.push([!!state.trials.B, 'Trial B saved']);
+    if (state.trials.A && state.trials.B) {
+      var diff = M.settingsDiff(state.trials.A.settings, state.trials.B.settings);
+      items.push([diff.length === 1 && diff[0].key === 'exposure', 'Trials differ only in antibiotic exposure' + (diff.length && !(diff.length === 1 && diff[0].key === 'exposure') ? ' (currently differ in: ' + diff.map(function (d) { return d.label; }).join(', ') + ')' : '')]);
+    }
+    RESPONSE_FIELDS.forEach(function (f) { items.push([!!$(f[0]).value.trim(), f[1] + ' written']); });
+    var html = '<div class="card" style="margin-top:.75rem"><h4 style="margin-top:0">Completion check</h4><ul class="checklist">' +
+      items.map(function (i) { return '<li><span class="mark ' + (i[0] ? 'yes' : 'no') + '">' + (i[0] ? 'Complete' : 'Missing') + '</span>' + esc(i[1]) + '</li>'; }).join('') + '</ul>';
+    var text = $('q-evidence').value;
+    if (state.trials.A || state.trials.B) {
+      var nc = numericCheck(text);
+      html += '<h4>Numerical consistency (evidence response)</h4>';
+      if (!nc.matched.length && !nc.unmatched.length) html += '<p>No numbers found yet. Your evidence response should report values from your saved trials.</p>';
+      else {
+        html += '<p>Numbers matching a saved trial value (allowing for rounding): ' + (nc.matched.length ? esc(nc.matched.join(', ')) : 'none') + '.</p>';
+        if (nc.unmatched.length) html += '<p>Numbers not matched to a saved trial value: ' + esc(nc.unmatched.join(', ')) + '. These may be correct (for example, generation numbers or values from extra runs); check them against your data table.</p>';
+      }
+    }
+    html += '<p class="note" style="margin-bottom:0">This check does not evaluate the quality of your reasoning; your instructor scores the assessment with the rubric.</p></div>';
+    $('check-results').innerHTML = html;
+  }
+
+  /* ------------------------------- Exports ------------------------------ */
+  function csvCell(v) { var s = String(v === null || v === undefined ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+
+  function buildCSV() {
+    var header = ['trial', 'antibiotic_exposure', 'kill_fraction_susceptible', 'initial_resistance_pct', 'fitness_cost_pct', 'resistance_protection_pct', 'mutation_rate_per_division', 'seed', 'generation', 'susceptible_cells', 'resistant_cells', 'total_cells', 'resistance_frequency_pct', 'new_mutants'];
+    var lines = [header.join(',')];
+    var runs = [];
+    if (state.trials.A) runs.push(['Trial A', state.trials.A]);
+    if (state.trials.B) runs.push(['Trial B', state.trials.B]);
+    if (isComplete() && !runs.some(function (r) { return r[1].id === state.run.id; })) runs.push(['Unsaved current run', state.run]);
+    runs.forEach(function (r) {
+      var s = r[1].settings;
+      r[1].series.forEach(function (pt) {
+        lines.push([r[0], M.EXPOSURE[s.exposure].label, M.EXPOSURE[s.exposure].kill, s.initialFreq, s.fitnessCost, s.protection, s.mutationRate, s.mutationRate > 0 ? s.seed : '', pt.generation,
+          pt.S.toFixed(2), pt.R.toFixed(2), pt.N.toFixed(2), pt.freq === null ? '' : pt.freq.toFixed(6), pt.newMutants].map(csvCell).join(','));
+      });
+    });
+    return { text: lines.join('\r\n') + '\r\n', count: runs.length };
+  }
+
+  function download(filename, content, type) {
+    var blob = new Blob([content], { type: type });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename; a.style.display = 'none';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1000);
+  }
+
+  function dateStamp() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
+  function downloadCSV(statusTarget) {
+    var csv = buildCSV();
+    if (!csv.count) { report(statusTarget, 'There is no completed run or saved trial to download yet.', 'warn'); return; }
+    download('resistance-trial-data-' + dateStamp() + '.csv', csv.text, 'text/csv;charset=utf-8');
+    report(statusTarget, 'Downloaded trial data (' + csv.count + (csv.count === 1 ? ' run' : ' runs') + ') as a CSV file.', 'ok');
+  }
+
+  function report(target, msg, kind) {
+    if (target === 'sim') setStatus(msg, kind);
+    else $('check-results').innerHTML = '<div class="callout ' + (kind || '') + '">' + esc(msg) + '</div>';
+  }
+
+  function respHTML(id) { var v = $(id).value.trim(); return '<div class="resp">' + (v ? esc(v) : '<em>(No response entered.)</em>') + '</div>'; }
+
+  function trialSection(slot) {
+    var t = state.trials[slot];
+    if (!t) return '<h3>Trial ' + slot + '</h3><p><em>Not saved.</em></p>';
+    var lines = M.describe(t.series, t.settings);
+    var step = t.settings.generations > 50 ? 10 : 5;
+    var rows = t.series.filter(function (pt) { return pt.generation % step === 0 || pt.generation === t.settings.generations; });
+    return '<h3>Trial ' + slot + ': ' + esc(M.EXPOSURE[t.settings.exposure].label) + '</h3><p>' + esc(describeSettings(t.settings)) + '.</p><ul>' + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' +
+      '<table><caption>Trial ' + slot + ' values every ' + step + ' generations</caption><thead><tr><th scope="col">Generation</th><th scope="col">Susceptible</th><th scope="col">Resistant</th><th scope="col">Total</th><th scope="col">Resistance frequency</th></tr></thead><tbody>' +
+      rows.map(function (pt) { return '<tr><th scope="row">' + pt.generation + '</th><td>' + F.int(pt.S) + '</td><td>' + F.int(pt.R) + '</td><td>' + F.int(pt.N) + '</td><td>' + esc(F.pct(pt.freq)) + '</td></tr>'; }).join('') + '</tbody></table>';
+  }
+
+  function buildReportBody() {
+    var name = $('student-name').value.trim();
+    var h = '';
+    h += '<h1>Antibiotic Resistance: Selection Under Pressure</h1>';
+    h += '<p>MIC 201: Undergraduate Microbiology · Antibiotic Resistance Investigation: Evidence and Interpretation</p>';
+    h += '<p><strong>Name or identifier:</strong> ' + (name ? esc(name) : '<em>(not entered)</em>') + '<br><strong>Generated:</strong> ' + esc(new Date().toLocaleString('en-US')) + '</p>';
+    h += '<h2>Trial comparison</h2>';
+    if (state.trials.A && state.trials.B) {
+      h += integrityMessages().map(function (m) { return '<p><strong>' + (m.kind === 'ok' ? 'Design check:' : 'Design warning:') + '</strong> ' + esc(m.text) + '</p>'; }).join('');
+      h += comparisonTableHTML(true);
+    } else h += '<p><em>Both trials have not been saved, so no comparison is available.</em></p>';
+    h += '<h2>Quantitative results</h2>' + trialSection('A') + trialSection('B');
+    h += '<h2>Scientific investigation and interpretation</h2>';
+    RESPONSE_FIELDS.forEach(function (f) { h += '<h3>' + esc(f[1]) + '</h3>' + respHTML(f[0]); });
+    h += '<h2>Assessment rubric (scored by instructor)</h2><table><thead><tr><th scope="col">Criterion</th><th scope="col">What full credit looks like</th><th scope="col">Points</th></tr></thead><tbody>' +
+      RUBRIC.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td><td>' + r[2] + '</td></tr>'; }).join('') + '<tr><th scope="row">Total</th><td></td><td>100</td></tr></tbody></table>';
+    h += '<p style="margin-top:12pt;font-size:9pt">Results come from an educational population model (deterministic except for seeded mutation). They are not clinical guidance.</p>';
+    return h;
+  }
+
+  function downloadInvestigation() {
+    var doc = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Antibiotic Resistance Investigation' + ($('student-name').value.trim() ? ' - ' + esc($('student-name').value.trim()) : '') + '</title>' +
+      '<style>body{font-family:Arial,Helvetica,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#111}h1{font-size:1.6rem;color:#142a46}h2{font-size:1.2rem;border-bottom:2px solid #1e3a5f;padding-bottom:.2rem;margin-top:1.8rem;color:#142a46}h3{font-size:1.02rem;margin:1.1rem 0 .3rem}table{border-collapse:collapse;width:100%;margin:.5rem 0 1rem;font-size:.92rem}caption{text-align:left;font-weight:bold;padding:.3rem 0}th,td{border:1px solid #8a97a8;padding:.35rem .5rem;text-align:left;vertical-align:top}thead th{background:#eef2f7}.resp{white-space:pre-wrap;border:1px solid #bbb;background:#fafafa;padding:.6rem .8rem;border-radius:4px}@media print{body{margin:0;max-width:none}h2,h3{break-after:avoid}tr{break-inside:avoid}}</style></head><body>' +
+      buildReportBody() + '</body></html>';
+    download('resistance-investigation-' + dateStamp() + '.html', doc, 'text/html;charset=utf-8');
+    state.dirty = false;
+    $('check-results').innerHTML = '<div class="callout ok"><strong>Downloaded.</strong> Your investigation was saved as an HTML file. Open it in a browser to review, print, or save as PDF, then upload it to the instructor-designated LMS assignment.</div>';
+  }
+
+  function printReport() {
+    $('print-report').innerHTML = buildReportBody();
+    window.print();
+  }
+
+  /* ------------------------------- Wiring ------------------------------- */
+  function guarded(btn, fn) {
+    btn.addEventListener('click', function (e) {
+      if (btn.getAttribute('aria-disabled') === 'true') {
+        var why = {
+          'btn-pause': 'Pause is available while a run is stepping through generations.',
+          'btn-resume': 'Resume is available after you pause a run.',
+          'btn-save': state.run ? 'Let the run finish before saving it as a trial.' : 'Run a simulation to completion before saving a trial.',
+          'btn-compare': 'Save both Trial A and Trial B before comparing.',
+          'btn-compare-2': 'Save both Trial A and Trial B before comparing.',
+          'btn-load-a': 'Save Trial A first.'
+        }[btn.id];
+        if (btn.id === 'btn-compare-2' || btn.id === 'btn-load-a') { $('comparison').innerHTML = '<p class="callout warn" role="alert"><strong>Not available yet.</strong> ' + esc(why) + '</p>'; }
+        else setStatus(why, 'warn');
+        return;
+      }
+      fn(e);
+    });
+  }
+
+  function init() {
+    if (reducedMotion) { $('speed-instant').checked = true; }
+    renderRubric();
+    $('btn-run').addEventListener('click', runSimulation);
+    guarded($('btn-pause'), pauseRun);
+    guarded($('btn-resume'), resumeRun);
+    $('btn-reset').addEventListener('click', resetAll);
+    guarded($('btn-save'), saveTrial);
+    guarded($('btn-compare'), function () { renderComparison(true); });
+    $('btn-prepare-b').addEventListener('click', function () {
+      if (!state.trials.A) { setStatus('Save Trial A first, then prepare Trial B.', 'warn'); return; }
+      if (state.timer !== null || state.paused) { setStatus('Finish or reset the current simulation before preparing Trial B.', 'warn'); return; }
+      var settings = Object.assign({}, state.trials.A.settings, { exposure: 'moderate' });
+      writeControls(settings);
+      $('save-slot').value = 'B';
+      updateCostOutput();
+      updateDiffStatus();
+      setStatus('Trial A settings loaded. Moderate antibiotic exposure is the only changed variable. Run Simulation, then save as Trial B.', 'ok');
+      $('controls-h').scrollIntoView();
+    });
+    guarded($('btn-compare-2'), function () { renderComparison(true); });
+    guarded($('btn-load-a'), function () { loadTrialSettings('A'); });
+    $('btn-csv-sim').addEventListener('click', function () { downloadCSV('sim'); });
+    $('btn-csv').addEventListener('click', function () { downloadCSV('check'); });
+    $('btn-download-html').addEventListener('click', downloadInvestigation);
+    $('btn-print').addEventListener('click', printReport);
+    $('btn-check').addEventListener('click', checkCompletion);
+    $('cost').addEventListener('input', updateCostOutput);
+    $('controls').addEventListener('change', updateDiffStatus);
+    $('controls').addEventListener('input', updateDiffStatus);
+    $('controls').addEventListener('submit', function (e) { e.preventDefault(); runSimulation(); });
+    ['show-S', 'show-R', 'show-N', 'log-scale'].forEach(function (id) { $(id).addEventListener('change', function () { var d = visibleSeries(); renderPopChart(d, state.run ? state.run.settings.generations : 50); }); });
+    $('inspect').addEventListener('input', function () { setCursor(Number($('inspect').value)); });
+    ['pop-chart', 'freq-chart'].forEach(function (id) {
+      var svg = $(id);
+      svg.addEventListener('pointermove', function (e) { var g = pointerToGen(svg, e); if (g !== null && state.run) setCursor(g); });
+    });
+    document.querySelectorAll('textarea, #student-name').forEach(function (t) { t.addEventListener('input', function () { state.dirty = true; }); });
+    window.addEventListener('beforeunload', function (e) { if (state.dirty) { e.preventDefault(); e.returnValue = ''; } });
+    var rt = null;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(render, 120); });
+    // Highlight the section in view in the navigation bar
+    if ('IntersectionObserver' in window) {
+      var links = document.querySelectorAll('.section-nav a');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) links.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id ? 'true' : 'false'); });
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      document.querySelectorAll('section.lesson-section').forEach(function (s) { io.observe(s); });
+    }
+    updateCostOutput();
+    render();
+    updateButtons();
+  }
+
+  // Expose a small hook for automated testing only.
+  window.__lesson = { state: state, render: render };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>
